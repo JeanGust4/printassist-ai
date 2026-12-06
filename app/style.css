@@ -26,8 +26,6 @@ a:hover { text-decoration:underline; }
 h1 { position:relative; z-index:1; font-size:clamp(2rem,4.9vw,3.85rem); letter-spacing:-.055em; line-height:1.03; font-weight:780; }
 h1 em { font-style:normal; color:var(--brand); }
 .hero p { margin-top:14px; max-width:48ch; color:var(--muted); line-height:1.55; }
-.hero-action { display:inline-flex; align-items:center; justify-content:space-between; gap:18px; margin-top:20px; min-height:44px; padding:10px 14px; border-radius:9px; background:var(--brand); color:white; font-size:.875rem; font-weight:700; text-decoration:none; }
-.hero-action:hover { background:#064a96; text-decoration:none; }
 .hero-visual { position:relative; min-width:0; width:100%; aspect-ratio:1.7; border:1px solid var(--border); border-radius:14px; overflow:hidden; background:var(--tint); }
 .hero-visual img { object-fit:cover; object-position:center 54%; }
 .workspace { display:grid; grid-template-columns:minmax(0,2.25fr) minmax(244px,1fr); align-items:start; gap:18px; }
@@ -96,7 +94,6 @@ footer { background:#e8eff7; padding:18px 0; color:var(--muted); font-size:.84re
   .bar nav a { padding:0 6px; font-size:.78rem; }
   .hero { grid-template-columns:1fr; padding:20px; margin:16px 0; gap:16px; }
   .hero-visual { aspect-ratio:2.35; }
-  .hero-action { margin-top:15px; }
   .hero p { font-size:.93rem; }
   .workspace { grid-template-columns:1fr; gap:14px; }
   .side-panels { gap:14px; }

@@ -59,7 +59,6 @@ export default function Home() {
       <div className="frame bar">
         <a href="#inicio" className="brand"><span className="mark" aria-hidden="true"><i/></span>PrintAssist <b>AI</b></a>
         <nav aria-label="Navegação principal">
-          <a href="#consulta">Consulta</a>
           <a href="#fontes">Biblioteca técnica</a>
         </nav>
       </div>
@@ -69,7 +68,6 @@ export default function Home() {
         <div>
           <h1 id="intro">Suporte técnico<br/>para <em>impressoras.</em></h1>
           <p>Descreva o problema e receba uma orientação com referências ao manual do seu modelo.</p>
-          <a className="hero-action" href="#consulta">Iniciar consulta <span aria-hidden="true">→</span></a>
         </div>
         <div className="hero-visual" aria-hidden="true">
           <Image src="/images/printassist-hero.webp" alt="" fill sizes="(max-width: 640px) 90vw, (max-width: 1184px) 40vw, 430px" preload />
