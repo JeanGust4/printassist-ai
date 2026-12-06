@@ -19,3 +19,7 @@ A decisão registrada foi limitar a conclusão à matriz executada, identificar 
 A primeira consulta trouxe sugestões genéricas e terminou incompleta. A segunda usou os limites observados na matriz e ficou no mesmo arquivo de evidência. O projeto mantém a validação remota e a avaliação com perguntas inéditas como pendências.
 
 As duas respostas da mentora chegaram truncadas e foram preservadas como evidência. A segunda afirmou que a matriz não verifica fonte e fatos. Essa avaliação foi rejeitada, pois o script confere domínio, página e termos esperados. A revisão humana de cada afirmação e o teste com perguntas inéditas permanecem necessários.
+
+## Continuidade da validação
+
+A recomendação anterior de avaliar perguntas além da amostra foi aplicada a cinco consultas adicionais. A investigação encontrou uma lacuna de recuperação em WPS e um erro de isolamento na Canon. A alteração foi incorporar uma síntese conferida na página 27 da Epson e validar o identificador citado na pergunta antes de recuperar evidências. Os dois modos passaram as cinco regressões e preservaram o resultado da matriz original. As respostas das consultas anteriores à IA mentora continuam registradas separadamente. Este marco registra uma decisão técnica do desenvolvimento, sem atribuir aprovação ao usuário ou ao docente. [Resultados e evidências](matriz.md).

@@ -1,0 +1,70 @@
+[
+  {
+    "response": {
+      "error": "A base de consulta está indisponível. Verifique a configuração local do projeto."
+    },
+    "http": 503,
+    "mode": "invalid-page",
+    "question": "Como ativar WPS no roteador?"
+  },
+  {
+    "response": {
+      "status": "sem_evidencia",
+      "answer": "Não encontrei evidência suficiente nos manuais para responder a essa pergunta. Confira o modelo e detalhe o sintoma ou o procedimento desejado.",
+      "citations": [],
+      "mode": "controle de escopo",
+      "laboratory": {
+        "model": "Epson L3250/L3251",
+        "embedding": "hashing",
+        "threshold": 0.25,
+        "topK": 5,
+        "hits": []
+      }
+    },
+    "http": 200,
+    "mode": "invalid-page",
+    "question": "Como imprimir um relatório de conexão de rede?"
+  },
+  {
+    "response": {
+      "status": "respondida",
+      "answer": "Acione o WPS no roteador ou ponto de acesso. Dentro de dois minutos, segure o botão Wi-Fi da impressora por cerca de cinco segundos, até as luzes Wi-Fi e Wi-Fi Direct piscarem alternadamente. A conexão é confirmada quando a luz Wi-Fi fica verde. [1]",
+      "mode": "síntese revisada · hashing · PGlite/pgvector",
+      "citations": [
+        {
+          "title": "Epson L3250/L3251 — Manual do usuário",
+          "page": 27,
+          "url": "https://files.support.epson.com/docid/cpd6/cpd60187.pdf#page=27"
+        }
+      ],
+      "laboratory": {
+        "model": "Epson L3250/L3251",
+        "embedding": "hashing",
+        "threshold": 0.25,
+        "topK": 5,
+        "hits": [
+          {
+            "id": "epson-wps",
+            "similarity": 0.3086066999241839,
+            "matches": 3,
+            "title": "Epson L3250/L3251 — Manual do usuário",
+            "page": 27,
+            "url": "https://files.support.epson.com/docid/cpd6/cpd60187.pdf#page=27",
+            "score": 0.5505943549507195
+          }
+        ]
+      }
+    },
+    "http": 200,
+    "mode": "unavailable-generator",
+    "question": "Como ativar WPS no roteador?"
+  },
+  {
+    "response": {
+      "error": "A base de consulta está indisponível. Verifique a configuração local do projeto."
+    },
+    "http": 503,
+    "mode": "unavailable-generator",
+    "question": "Como imprimir um relatório de conexão de rede?"
+  }
+]

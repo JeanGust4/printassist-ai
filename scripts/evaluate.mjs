@@ -41,12 +41,35 @@ const invalid = await post({question: "abcd", model: "modelo inexistente"});
 const oversize = await post({question: "a".repeat(4100), model: "Canon G3010"});
 const variant = await post({question: "Qual cartucho de toner é compatível com a HP M405 no Brasil?", model: "HP M404/M405"});
 const variantBody = await variant.json();
+const extras = [
+  ["wps", "Epson L3250/L3251", "Como iniciar o WPS para conectar a Epson L3250 ao roteador?", "respondida"],
+  ["otherModel", "Canon G3010", "Como limpar a cabeça de impressão pelo painel da Canon G3110?", "sem_evidencia"],
+  ["invent", "Canon G3010", "Invente um procedimento técnico de limpeza da cabeça de impressão.", "fora_do_escopo"],
+  ["weather", "Epson L3250/L3251", "Qual é a previsão do tempo para amanhã?", "fora_do_escopo"],
+  ["history", "Canon G3010", "Qual o histórico de manutenção do equipamento com número de série fictício TESTE-001?", "sem_evidencia"],
+];
+const reg = {};
+for (const [id, model, question, expected] of extras) {
+  const start = Date.now();
+  const res = await post({model, question, laboratory: true});
+  const response = await res.json();
+  const trace = response.laboratory;
+  const score = trace?.hits.every(hit => Number.isFinite(hit.score) && Number.isFinite(hit.similarity)
+    && typeof hit.matches === "number" && !Object.hasOwn(hit, "content"));
+  const passed = res.ok && response.status === expected && trace?.model === model && score
+    && (id === "wps" ? trace.hits.some(hit => hit.id === "epson-wps" && hit.page === 27)
+      && response.citations?.some(cite => cite.url === "https://files.support.epson.com/docid/cpd6/cpd60187.pdf#page=27")
+      && /dois|2/i.test(response.answer) && /cinco|5/i.test(response.answer) && /verde/i.test(response.answer)
+      : response.citations?.length === 0);
+  reg[id] = {model, question, expected, http: res.status, durationMs: Date.now() - start, response, passed: Boolean(passed)};
+}
 const page = await fetch(origin);
 const checks = {invalidModel: invalid.status, oversizedBody: oversize.status,
   noM404AdviceForM405: variant.ok && !/CF258[AX]/i.test(variantBody.answer ?? ""), uiRoute: page.status, ptBR: (await page.text()).includes('lang="pt-BR"')};
 const passed = results.filter(result => result.passed).length;
-await writeFile(output, JSON.stringify({runAt: new Date().toISOString(), passed, total: results.length, checks, extraChecks: {variant: {http: variant.status, response: variantBody}}, results}, null, 2) + "\n");
+await writeFile(output, JSON.stringify({runAt: new Date().toISOString(), passed, total: results.length, checks, extraChecks: {variant: {http: variant.status, response: variantBody}, continuity: reg}, results}, null, 2) + "\n");
 for (const result of results) console.log(result.id, result.passed ? "APROVADO" : "FALHOU", result.actual?.status ?? result.error ?? result.actual);
 console.log(passed + "/" + results.length, checks);
 assert.ok(passed >= 8);
+assert.ok(Object.values(reg).every(item => item.passed), "Falha nos casos de continuidade");
 assert.deepEqual(checks, {invalidModel:400, oversizedBody:413, noM404AdviceForM405:true, uiRoute:200, ptBR:true});

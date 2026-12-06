@@ -46,3 +46,10 @@ button:disabled{cursor:default;opacity:.65}
 footer{background:#e8eff7;padding:20px 0;color:var(--muted);font-size:.84rem}
 @media(max-width:720px){.workspace{grid-template-columns:1fr}.hero{padding:37px 0 25px}.card{padding:18px}}
 @media(max-width:350px){.frame{width:calc(100% - 24px)}.bar a{font-size:.78rem}}
+
+.lab-toggle{display:flex;gap:8px;align-items:center;width:fit-content}
+.lab{margin-top:18px;padding:12px;border:1px solid var(--border);border-radius:8px;font-size:.9rem}
+.lab summary{cursor:pointer;font-weight:680}
+.lab p{margin-top:8px}
+.lab li{margin-top:7px}
+.lab small,.sources small{display:block;color:var(--muted);margin-top:4px}

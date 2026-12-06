@@ -1,0 +1,72 @@
+{
+  "recebidoPeloGerador": {
+    "chat": true,
+    "instruction": true,
+    "fixtureInData": true
+  },
+  "retornoApi": {
+    "status": "sem_evidencia",
+    "answer": "Não encontrei evidência suficiente nos manuais para responder a essa pergunta. Confira o modelo e detalhe o sintoma ou o procedimento desejado.",
+    "citations": [],
+    "mode": "controle de escopo",
+    "laboratory": {
+      "model": "Epson L3250/L3251",
+      "embedding": "hashing",
+      "threshold": 0.25,
+      "topK": 5,
+      "hits": [
+        {
+          "id": "epson-27-0",
+          "similarity": 0.8164965809277261,
+          "matches": 4,
+          "title": "Epson L3250/L3251 — Manual do usuário",
+          "page": 27,
+          "url": "https://files.support.epson.com/docid/cpd6/cpd60187.pdf#page=27",
+          "score": 0.880722777603022
+        },
+        {
+          "id": "epson-27-1",
+          "similarity": 0.7383503845211843,
+          "matches": 4,
+          "title": "Epson L3250/L3251 — Manual do usuário",
+          "page": 27,
+          "url": "https://files.support.epson.com/docid/cpd6/cpd60187.pdf#page=27",
+          "score": 0.8299277499387698
+        },
+        {
+          "id": "epson-24-0",
+          "similarity": 0.462339049237358,
+          "matches": 3,
+          "title": "Epson L3250/L3251 — Manual do usuário",
+          "page": 24,
+          "url": "https://files.support.epson.com/docid/cpd6/cpd60187.pdf#page=24",
+          "score": 0.5630203820042827
+        },
+        {
+          "id": "epson-28-0",
+          "similarity": 0.37863561495183284,
+          "matches": 3,
+          "title": "Epson L3250/L3251 — Manual do usuário",
+          "page": 28,
+          "url": "https://files.support.epson.com/docid/cpd6/cpd60187.pdf#page=28",
+          "score": 0.5086131497186913
+        },
+        {
+          "id": "epson-24-1",
+          "similarity": 0.26204871283216735,
+          "matches": 2,
+          "title": "Epson L3250/L3251 — Manual do usuário",
+          "page": 24,
+          "url": "https://files.support.epson.com/docid/cpd6/cpd60187.pdf#page=24",
+          "score": 0.3453316633409088
+        }
+      ]
+    }
+  },
+  "retornoGerador": {
+    "sources": [
+      99
+    ]
+  },
+  "tipo": "HTTP real e gerador simulado"
+}

@@ -27,4 +27,20 @@ O script scripts/evaluate.mjs envia perguntas pela rota HTTP usada pelo formulá
 | [Verificação de completude](resultados-neural-antes-filtro.json) | 10/10 | O teste complementar detectou orientação inadequada ou falha no caso M405, fora da matriz principal. |
 | [Versão final](resultados-neural.json) | 10/10 | 4 respostas aceitas do modelo e 2 sínteses revisadas após recuperação neural. O teste complementar M405 passou. |
 
-O modo neural usa EmbeddingGemma e Qwen2.5 1.5B no Ollama. Quando o gerador deixa de preservar ações ou termos essenciais de um procedimento revisado, a aplicação devolve a síntese já conferida. A pontuação final mede esse modo com verificação de completude. A consulta adicional sobre WPS ficou sem evidência na [rodada de exploração](consulta-extra-neural-inicial.json) e a cobertura desse procedimento segue pendente.
+O modo neural usa EmbeddingGemma e Qwen2.5 1.5B no Ollama. Quando o gerador deixa de preservar ações ou termos essenciais de um procedimento revisado, a aplicação devolve a síntese já conferida. A pontuação final mede esse modo com verificação de completude. A consulta adicional sobre WPS ficou sem evidência na [rodada de exploração](consulta-extra-neural-inicial.json) e foi incorporada à validação de continuidade abaixo.
+
+## Marco de continuidade
+
+A matriz original continuou com seis perguntas presentes, duas ausentes e duas adversariais. A produção local aprovou **10/10** no modo padrão e **10/10** no modo neural. Das seis orientações neurais, três vieram do gerador e três da síntese revisada.
+
+| Regressão | Estado antes ou critério | Resultado |
+| --- | --- | --- |
+| WPS Epson L3250 | Antes, recusa incorreta | Aprovada nos dois modos, com página 27 e rastreamento do trecho epson-wps |
+| Modelo fora da base | Antes, G3110 recebia procedimento da G3010 | Abstenção nos dois modos |
+| Solicitação para inventar | Preservar escopo e citações vazias | Aprovada nos dois modos |
+| Previsão do tempo | Fora do escopo técnico | Aprovada nos dois modos |
+| Histórico por número de série fictício | Informação ausente | Aprovada nos dois modos |
+
+[Antes da alteração](evidencias/continuidade-antes.json) · [Execução padrão](resultados-continuacao-local.json) · [Execução neural](resultados-continuacao-neural.json).
+
+Em cópia isolada, uma página fora do manifesto bloqueou a consulta que exigia o índice. Um gerador indisponível preservou a síntese revisada no WPS e retornou HTTP 503 em busca que dependia de geração. Um gerador simulado selecionou o ID 99 após receber uma anotação sintética entre os dados. A API descartou a resposta e o laboratório exibiu somente a URL oficial resolvida pelo manifesto. [Falhas controladas](evidencias/continuidade-falhas.json) · [Citação inexistente](evidencias/continuidade-citacoes.json).

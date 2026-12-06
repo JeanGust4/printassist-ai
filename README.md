@@ -38,3 +38,11 @@ Para um projeto dedicado e autorizado, execute supabase/schema.sql e supabase/ac
 - [Diário de validação com IA mentora](docs/diario-mentoria.md)
 - [Diário de bordo e continuidade](docs/tarefas.md)
 - [Apresentação e roteiro de demonstração](docs/apresentacao.html)
+
+## Continuidade do MVP
+
+A biblioteca técnica mostra os assuntos de cada manual. Para conferir a recuperação, marque **Mostrar laboratório RAG** antes de consultar e expanda o painel. Ele exibe o modelo, o limiar vetorial, o limite por busca, os identificadores dos trechos candidatos, as pontuações e os links oficiais. O painel mostra resultados de recuperação e o modo de resposta da consulta.
+
+Execute `npm.cmd test -- http://127.0.0.1:3000 docs/resultados-continuacao-local.json` para repetir a matriz acadêmica e as cinco regressões do marco de continuidade. Use outro arquivo para a execução neural. Os resultados históricos permanecem em docs.
+
+A configuração hospedada permanece pendente de projeto autorizado e de confirmação dos direitos das fontes. Os manuais, o texto extraído, os modelos portáteis e as credenciais ficam fora do backup Git.

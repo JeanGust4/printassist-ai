@@ -38,3 +38,12 @@
 - O texto gerado para procedimentos revisados ficou sujeito à verificação de termos e passos essenciais. A aplicação devolve a síntese conferida quando a geração fica incompleta.
 - O teste complementar M405 detectou mistura de variantes no modo neural. A filtragem de compatibilidade passou a exigir cobertura específica antes da geração.
 - Versão final com 10/10 no modo padrão e 10/10 com recuperação neural e revisão automática dos passos. O teste complementar HP M405 passou nos dois modos.
+
+## Marco de continuidade
+
+- Li integralmente o contexto fornecido e as 14 páginas do guia original. O contexto é o registro das hipóteses iniciais. Os commits preexistentes documentam o estado implementado.
+- DEV10, DEV11 e DEV12 avançaram com a validação da página no manifesto, o isolamento de identificadores de modelo, a biblioteca e o laboratório RAG. A cobertura revisada agora inclui WPS no modelo Epson L3250/L3251.
+- DEV14. Antes da alteração, a API recusava WPS e devolvia a orientação da G3010 para a G3110. Após a correção, a matriz voltou a 10/10 em ambos os modos e as cinco regressões adicionais passaram em cada modo. O formulário, a resposta, a citação e o laboratório foram exercitados no Edge a 1440 e 390 px.
+- DEV16. A documentação registra a classificação dos casos, variantes, limiares, falhas controladas, origem dos recursos e pendências. Cobertura observada nesta rodada e resultados históricos têm arquivos separados.
+- DEV01, DEV03 e DEV15. Git e PostgreSQL local estão disponíveis. Repositório remoto privado, Supabase hospedado e deploy dependem de autorização e configuração externa. O dashboard segue secundário conforme o contexto. A confirmação docente do formato individual permanece a cargo da atividade.
+- Reprodução do marco. Rode `npm.cmd run build`, `npm.cmd run check` e a matriz HTTP com um arquivo de resultados próprio para cada modo. As evidências anteriores, as regressões e o diário seguem no bundle atualizado.

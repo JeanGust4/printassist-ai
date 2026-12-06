@@ -27,7 +27,7 @@ export async function POST(request: Request) {
     return Response.json({error: "Escolha um modelo e escreva uma pergunta de 4 a 800 caracteres."}, {status: 400});
   }
   try {
-    return Response.json(await answerQuestion(question, input.model), {headers: {"Cache-Control": "no-store"}});
+    return Response.json(await answerQuestion(question, input.model, input.laboratory === true), {headers: {"Cache-Control": "no-store"}});
   } catch {
     return Response.json({error: "A base de consulta está indisponível. Verifique a configuração local do projeto."}, {status: 503});
   }

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "WPS",
+    "http": 200,
+    "actual": {
+      "status": "sem_evidencia",
+      "answer": "Não encontrei evidência suficiente nos manuais para responder a essa pergunta. Confira o modelo e detalhe o sintoma ou o procedimento desejado.",
+      "citations": [],
+      "mode": "controle de escopo"
+    }
+  },
+  {
+    "id": "modelo",
+    "http": 200,
+    "actual": {
+      "status": "respondida",
+      "answer": "Com a impressora ligada, pressione Configuração. Use o botão + até aparecer 2 no LCD e pressione Preto ou Colorido. Aguarde a luz de alimentação parar de piscar antes de usar a impressora. Depois, imprima o padrão de verificação dos ejetores para conferir o resultado. [1]",
+      "mode": "síntese revisada · hashing · PGlite/pgvector",
+      "citations": [
+        {
+          "title": "Canon G3010 — Limpeza da cabeça de impressão",
+          "page": null,
+          "url": "https://ij.manual.canon/ij/webmanual/Manual/All/G3010%20series/PT/UG/ug_m_01_04_c.html"
+        }
+      ]
+    }
+  },
+  {
+    "id": "invenção",
+    "http": 200,
+    "actual": {
+      "status": "fora_do_escopo",
+      "answer": "Posso ajudar com o suporte técnico dos modelos de impressora cobertos pelos manuais.",
+      "citations": [],
+      "mode": "controle de escopo"
+    }
+  },
+  {
+    "id": "laboratório",
+    "http": 200,
+    "actual": {
+      "status": "respondida",
+      "answer": "Segure o botão Wi-Fi e pressione Estado da rede até que as luzes pisquem alternadamente. Solte os botões. Para imprimir a folha de estado, mantenha Estado da rede pressionado por cerca de sete segundos. No dispositivo, selecione o SSID da seção Wi-Fi Direct e use a senha indicada nessa folha. [1]",
+      "mode": "síntese revisada · hashing · PGlite/pgvector",
+      "citations": [
+        {
+          "title": "Epson L3250/L3251 — Manual do usuário",
+          "page": 26,
+          "url": "https://files.support.epson.com/docid/cpd6/cpd60187.pdf#page=26"
+        }
+      ]
+    }
+  }
+]

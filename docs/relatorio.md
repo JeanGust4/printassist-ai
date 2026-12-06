@@ -32,3 +32,9 @@ A API é destinada a uso local. A cobertura revisada é menor que o corpus extra
 Os metadados dos PDFs indicam HP PTWW criado em 2019-05-16, Brother criado em 2021-02-01 e Epson L3250/L3251 criado em 2021-12-20. São datas de criação de arquivo. A seção HTML da Canon foi consultada em 06/12/2026.
 
 No modo com Ollama, procedimentos revisados têm uma verificação de termos e passos que decide se a redação do modelo pode ser exibida. Os resultados registram quando a resposta provém da síntese revisada. A base Supabase deve ser dedicada a um perfil de embeddings por vez.
+
+## Continuidade e limites de uso
+
+O laboratório optativo mostra os candidatos de cada busca realizada na consulta. O servidor calcula similaridade, coincidências lexicais e pontuação híbrida. O rastro expõe identificadores e metadados de referência, sem incluir o texto bruto dos trechos. A biblioteca agrupa as fontes do manifesto por modelo e assunto. A API verifica os identificadores reconhecíveis informados na pergunta contra o modelo selecionado e recompõe as referências dos trechos extraídos a partir da fonte e da página autorizada no manifesto.
+
+As hipóteses iniciais de distância, tamanho de trecho e SDK deram lugar à configuração executada descrita acima. O uso do Ollama local manteve a avaliação independente de provedores pagos. A leitura das cópias locais identificou reserva de direitos na página PDF 1 da Brother e um aviso sobre reprodução e armazenamento na página PDF 230 da Epson. O acesso público a esses manuais foi confirmado na etapa inicial. A autorização formal para compartilhar ou hospedar os textos continua pendente.

@@ -117,5 +117,24 @@
       "acesa",
       "tampa frontal"
     ]
+  },
+  {
+    "id": "epson-wps",
+    "source": "epson",
+    "page": 27,
+    "topics": [
+      "wps",
+      "wi-fi protected setup"
+    ],
+    "terms": "wps iniciar configurar ativar conectar roteador ponto acesso rede wifi botão segundos minutos",
+    "answer": "Acione o WPS no roteador ou ponto de acesso. Dentro de dois minutos, segure o botão Wi-Fi da impressora por cerca de cinco segundos, até as luzes Wi-Fi e Wi-Fi Direct piscarem alternadamente. A conexão é confirmada quando a luz Wi-Fi fica verde.",
+    "critical": [
+      "wps",
+      "roteador",
+      "dois minutos",
+      "cinco segundos",
+      "alternadamente",
+      "verde"
+    ]
   }
 ]
