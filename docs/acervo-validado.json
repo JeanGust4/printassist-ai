@@ -1,0 +1,81 @@
+[
+  {
+    "key": "hp",
+    "model": "HP M404/M405",
+    "title": "HP LaserJet Pro M304–M305, M404–M405 — Guia do usuário",
+    "url": "https://h10032.www1.hp.com/ctg/Manual/c06177619.pdf",
+    "sha256": "4eb2d5a7c3d6c1b5f9ef69ba7aa771b8f83f55b55724c54fd04be2485aeab1c9",
+    "pages": [
+      50,
+      51,
+      52,
+      53,
+      54,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105
+    ]
+  },
+  {
+    "key": "brother",
+    "model": "Brother HL-L2350DW",
+    "title": "Brother HL-L2350DW — Online User’s Guide",
+    "url": "https://support.brother.com/g/b/files/dlf/doc100810/cv_hll2310d_use_oug_c.pdf",
+    "sha256": "2ff4296be1ba63336f060803254a7ccf9305391a1614bfc8b7b849ccd2f38499",
+    "pages": [
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      186,
+      187,
+      188,
+      189,
+      190
+    ]
+  },
+  {
+    "key": "epson",
+    "model": "Epson L3250/L3251",
+    "title": "Epson L3250/L3251 — Manual do usuário",
+    "url": "https://files.support.epson.com/docid/cpd6/cpd60187.pdf",
+    "sha256": "11d79597f21da9c9234b875bad274a8b4d3d70e26184f07218c160edc3870a0e",
+    "pages": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      138,
+      139,
+      140,
+      141,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+    ]
+  },
+  {
+    "key": "canon",
+    "model": "Canon G3010",
+    "title": "Canon G3010 — Limpeza da cabeça de impressão",
+    "url": "https://ij.manual.canon/ij/webmanual/Manual/All/G3010%20series/PT/UG/ug_m_01_04_c.html",
+    "sha256": "babda1c27dd2aeedd41bfceb65dc6a335f1d968366cf1d55323fc3982748d3bb",
+    "pages": [
+      null
+    ]
+  }
+]

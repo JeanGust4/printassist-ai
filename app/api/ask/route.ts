@@ -1,0 +1,34 @@
+import { answerQuestion } from "../../../lib/rag";
+import sources from "../../../data/sources.json";
+
+export const runtime = "nodejs";
+export async function POST(request: Request) {
+  const reader = request.body?.getReader();
+  const decoder = new TextDecoder();
+  let payload = "";
+  let total = 0;
+  if (reader) {
+    for (;;) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      total += value.length;
+      if (total > 4096) {
+        await reader.cancel();
+        return Response.json({error: "Pergunta muito longa."}, {status: 413});
+      }
+      payload += decoder.decode(value, {stream: true});
+    }
+    payload += decoder.decode();
+  }
+  let input;
+  try { input = JSON.parse(payload); } catch { return Response.json({error: "Envie uma pergunta válida."}, {status: 400}); }
+  const question = typeof input?.question === "string" ? input.question.trim() : "";
+  if (question.length < 4 || question.length > 800 || !sources.some(item => item.model === input?.model)) {
+    return Response.json({error: "Escolha um modelo e escreva uma pergunta de 4 a 800 caracteres."}, {status: 400});
+  }
+  try {
+    return Response.json(await answerQuestion(question, input.model), {headers: {"Cache-Control": "no-store"}});
+  } catch {
+    return Response.json({error: "A base de consulta está indisponível. Verifique a configuração local do projeto."}, {status: 503});
+  }
+}
