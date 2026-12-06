@@ -64,3 +64,8 @@
 - Compilação, validação de tipos, contrato do provedor simulado e comportamento HTTP sem chave foram verificados. A matriz com Gemini real depende de uma chave válida no arquivo .env.local. Nenhum conteúdo real foi enviado na validação.
 
 - Chave criada no projeto gratuito do Google AI Studio e salva em .env.local, ignorado pelo Git. A API real retornou HTTP 200 no teste sintético, e o fluxo completo EmbeddingGemma, pgvector e Gemini 3.1 Flash-Lite também passou com acervo isolado fictício. Nenhum trecho dos manuais foi enviado durante a validação. Evidência em docs/evidencias/gemini-fluxo-sintetico.json.
+
+## Revisão de UI inspirada na InforPel
+
+- Aplicados hierarquia de painéis, navegação clara, atalhos contextuais e estados de consulta. A paleta azul e clara permanece. A abertura ganhou botão de consulta e uma imagem original de impressora em WebP de aproximadamente 18 KB.
+- Compilação e TypeScript aprovados. O Edge em 1440, 390 e 320 px verificou a imagem, a navegação sem transbordamento e os estados de consulta, fonte, laboratório RAG e erro com API simulada. Nenhum conteúdo foi enviado ao Gemini neste teste de front-end.
