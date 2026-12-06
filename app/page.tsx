@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import type { Answer } from "../lib/rag";
 import sources from "../data/sources.json";
 
@@ -20,6 +20,25 @@ export default function Home() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [laboratory, setLaboratory] = useState(false);
+  const [dark, setDark] = useState(false);
+
+  useEffect(() => {
+    try {
+      const preferred = localStorage.getItem("printassist-theme") === "dark";
+      document.documentElement.dataset.theme = preferred ? "dark" : "light";
+      setDark(preferred);
+    } catch {
+      // O botão permanece disponível quando o navegador bloqueia o armazenamento.
+    }
+  }, []);
+
+  function toggleTheme() {
+    const next = !dark;
+    document.documentElement.dataset.theme = next ? "dark" : "light";
+    setDark(next);
+    try { localStorage.setItem("printassist-theme", next ? "dark" : "light"); } catch {}
+  }
+
   const selected = sources.find(source => source.model === model) ?? sources[0];
   const suggestions = examples.filter(example => example.model === model);
   const canSubmit = !busy && question.trim().length >= 4;
@@ -60,6 +79,9 @@ export default function Home() {
         <a href="#inicio" className="brand"><span className="mark" aria-hidden="true"><i/></span>PrintAssist <b>AI</b></a>
         <nav aria-label="Navegação principal">
           <a href="#fontes">Biblioteca técnica</a>
+          <button type="button" className="theme-toggle" aria-label="Modo escuro" aria-pressed={dark} title={dark ? "Ativar modo claro" : "Ativar modo escuro"} onClick={toggleTheme}>
+            <span aria-hidden="true">{dark ? "☀" : "☾"}</span>
+          </button>
         </nav>
       </div>
     </header>
