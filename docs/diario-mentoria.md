@@ -17,3 +17,5 @@ O [registro bruto de mentoria](evidencia-ia-mentora.json) contém o prompt envia
 
 A decisão registrada foi limitar a conclusão à matriz executada, identificar a origem de cada resposta e manter a revisão de perguntas inéditas como pendência. O relatório compara as quatro rodadas neurais e a matriz final documenta o teste fora da contagem principal sobre a variante M405.
 A primeira consulta trouxe sugestões genéricas e terminou incompleta. A segunda usou os limites observados na matriz e ficou no mesmo arquivo de evidência. O projeto mantém a validação remota e a avaliação com perguntas inéditas como pendências.
+
+As duas respostas da mentora chegaram truncadas e foram preservadas como evidência. A segunda afirmou que a matriz não verifica fonte e fatos. Essa avaliação foi rejeitada, pois o script confere domínio, página e termos esperados. A revisão humana de cada afirmação e o teste com perguntas inéditas permanecem necessários.
