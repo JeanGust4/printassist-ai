@@ -5,6 +5,7 @@ import type { Answer } from "../lib/rag";
 import sources from "../data/sources.json";
 
 const examples = [
+  {model:"HP M404/M405", question:"Qual cartucho de toner é compatível com a HP M404 no Brasil?"},
   {model:"Canon G3010", question:"Como limpar a cabeça de impressão pelo painel?"},
   {model:"Epson L3250/L3251", question:"Como ativar o Wi-Fi Direct sem roteador?"},
   {model:"Brother HL-L2350DW", question:"Como remover o papel atolado na bandeja principal?"},
@@ -18,11 +19,15 @@ export default function Home() {
   const [busy, setBusy] = useState(false);
   const [laboratory, setLaboratory] = useState(false);
 
+  function clearResult() {
+    setResult(undefined);
+    setError("");
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
-    setError("");
-    setResult(undefined);
+    clearResult();
     try {
       const response = await fetch("/api/ask", {
         method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({model, question, laboratory}),
@@ -49,11 +54,11 @@ export default function Home() {
           <h2 id="consulta">Nova consulta</h2>
           <form onSubmit={submit}>
             <label htmlFor="model">Modelo da impressora</label>
-            <select id="model" value={model} onChange={event => setModel(event.target.value)} disabled={busy}>
+            <select id="model" value={model} onChange={event => {setModel(event.target.value); clearResult();}} disabled={busy}>
               {sources.map(source => <option key={source.key}>{source.model}</option>)}
             </select>
             <label htmlFor="question">Qual é o problema?</label>
-            <textarea id="question" placeholder="Ex.: a impressora está deixando falhas nas linhas. Como verificar o cabeçote?" value={question} onChange={event => setQuestion(event.target.value)} required minLength={4} maxLength={800} rows={4} disabled={busy}/>
+            <textarea id="question" placeholder={"Ex.: " + examples.find(example => example.model === model)?.question} value={question} onChange={event => {setQuestion(event.target.value); clearResult();}} required minLength={4} maxLength={800} rows={4} disabled={busy}/>
             <label className="lab-toggle"><input type="checkbox" checked={laboratory} onChange={event => setLaboratory(event.target.checked)} disabled={busy}/> Mostrar laboratório RAG</label>
             <button className="submit" disabled={busy || question.trim().length < 4}>{busy ? "Consultando manuais…" : "Consultar manuais"} <span aria-hidden="true">→</span></button>
           </form>
@@ -80,8 +85,7 @@ export default function Home() {
           {examples.map(example => <button type="button" className="example" key={example.model} disabled={busy} onClick={() => {
             setModel(example.model);
             setQuestion(example.question);
-            setResult(undefined);
-            setError("");
+            clearResult();
             document.getElementById("question")?.focus();
           }}><small>{example.model}</small>{example.question}<span aria-hidden="true">↗</span></button>)}
         </aside>

@@ -47,3 +47,8 @@
 - DEV16. A documentação registra a classificação dos casos, variantes, limiares, falhas controladas, origem dos recursos e pendências. Cobertura observada nesta rodada e resultados históricos têm arquivos separados.
 - DEV01, DEV03 e DEV15. Git e PostgreSQL local estão disponíveis. Repositório remoto privado, Supabase hospedado e deploy dependem de autorização e configuração externa. O dashboard segue secundário conforme o contexto. A confirmação docente do formato individual permanece a cargo da atividade.
 - Reprodução do marco. Rode `npm.cmd run build`, `npm.cmd run check` e a matriz HTTP com um arquivo de resultados próprio para cada modo. As evidências anteriores, as regressões e o diário seguem no bundle atualizado.
+
+## Correção do formulário
+
+- O campo agora oferece um exemplo por modelo, incluindo toner da HP M404 no Brasil. Editar a pergunta ou mudar o modelo limpa o resultado e o rastro anteriores.
+- Edge confirmou a resposta da HP com a citação à página 50 e a limpeza de resultados ao editar o formulário. A matriz HTTP do modo padrão passou 10/10 e as cinco regressões passaram.
