@@ -149,3 +149,30 @@ footer { background:#e8eff7; padding:18px 0; color:var(--muted); font-size:.84re
 [data-theme="dark"] .submit:hover:not(:disabled) { background:#b9daff; }
 [data-theme="dark"] .error { color:#ffb5b3; }
 [data-theme="dark"] footer { color:var(--muted); background:var(--surface); }
+
+/* A interpolação perceptual mantém o azul estável entre os pontos do gradiente. */
+@supports (background-image: linear-gradient(115deg in oklch, blue, white)) {
+  :root {
+    --page-glow:oklch(94% .025 252);
+    --hero-from:oklch(98% .009 252);
+    --hero-to:oklch(92% .035 250);
+    --action-from:oklch(48% .167 252);
+    --action-to:oklch(40% .145 257);
+  }
+  :root[data-theme="dark"] {
+    --page-glow:oklch(23% .048 254);
+    --hero-from:oklch(27% .042 254);
+    --hero-to:oklch(34% .067 252);
+    --action-from:oklch(84% .084 249);
+    --action-to:oklch(77% .12 252);
+  }
+  body {
+    background-image:linear-gradient(165deg in oklch, var(--page-glow), var(--page) 620px);
+  }
+  .hero, [data-theme="dark"] .hero {
+    background-image:linear-gradient(115deg in oklch, var(--hero-from) 12%, var(--hero-to));
+  }
+  .submit:not(:hover), [data-theme="dark"] .submit:not(:hover) {
+    background-image:linear-gradient(110deg in oklch, var(--action-from), var(--action-to));
+  }
+}
