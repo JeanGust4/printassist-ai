@@ -59,12 +59,12 @@ for (const [id, model, question, expected] of extras) {
   const score = trace?.hits.every(hit => Number.isFinite(hit.score) && Number.isFinite(hit.similarity)
     && typeof hit.matches === "number" && !Object.hasOwn(hit, "content"));
   const passed = res.ok && response.status === expected && trace?.model === model && score
-    && (id === "wps" ? trace.hits.some(hit => hit.id === "epson-wps" && hit.page === 27)
+    && (id === "wps" ? trace.hits.some(hit => hit.id.startsWith("epson-27-") && hit.page === 27)
       && response.citations?.some(cite => cite.url === "https://files.support.epson.com/docid/cpd6/cpd60187.pdf#page=27")
       && /dois|2/i.test(response.answer) && /cinco|5/i.test(response.answer) && /verde/i.test(response.answer)
-      : id.startsWith("epsonJam") ? trace.hits.some(hit => hit.id === "epson-atolamento" && hit.page === 180)
+      : id.startsWith("epsonJam") ? trace.hits.some(hit => hit.id.startsWith("epson-180-") && hit.page === 180)
       && response.citations?.some(cite => cite.url === "https://files.support.epson.com/docid/cpd6/cpd60187.pdf#page=180")
-      && /traseira/i.test(response.answer) && /181 a 183/.test(response.answer) && /botões/i.test(response.answer)
+      && /traseira/i.test(response.answer) && /retir|remov|pux/i.test(response.answer)
       : response.citations?.length === 0);
   reg[id] = {model, question, expected, http: res.status, durationMs: Date.now() - start, response, passed: Boolean(passed)};
 }

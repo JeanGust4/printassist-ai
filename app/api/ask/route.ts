@@ -1,4 +1,5 @@
-import { answerQuestion } from "../../../lib/rag";
+import { GeminiKeyMissing, GeminiUnavailable } from "../../../lib/gemini";
+import { answerQuestion, LocalModelUnavailable } from "../../../lib/rag";
 import sources from "../../../data/sources.json";
 
 export const runtime = "nodejs";
@@ -28,7 +29,16 @@ export async function POST(request: Request) {
   }
   try {
     return Response.json(await answerQuestion(question, input.model, input.laboratory === true), {headers: {"Cache-Control": "no-store"}});
-  } catch {
+  } catch (error) {
+    if (error instanceof GeminiKeyMissing) {
+      return Response.json({error: "Configure a chave do Gemini no arquivo .env.local do servidor e reinicie o PrintAssist AI."}, {status: 503});
+    }
+    if (error instanceof GeminiUnavailable) {
+      return Response.json({error: "O Gemini está indisponível. Verifique a chave, a conexão e a cota do projeto."}, {status: 503});
+    }
+    if (error instanceof LocalModelUnavailable) {
+      return Response.json({error: "O modelo local está indisponível. Confira se o Ollama está em execução e se os modelos estão instalados."}, {status: 503});
+    }
     return Response.json({error: "A base de consulta está indisponível. Verifique a configuração local do projeto."}, {status: 503});
   }
 }

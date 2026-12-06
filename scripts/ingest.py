@@ -48,6 +48,10 @@ for source in manifest:
         pages = [(None, " ".join(parser.parts))]
     used = []
     for page, text in pages:
+        if source["key"] == "brother" and page == 190:
+            # The PDF maps the displayed arrow glyphs to a and b in extracted text.
+            text = text.replace("Press OK and a at the same time", "Press OK and the Up arrow key at the same time")
+            text = text.replace("Press b to reset the drum counter", "Press the Down arrow key to reset the drum counter")
         for part, chunk in enumerate(chunks(text)):
             locator = f'{source["url"]}#page={page}' if page else source["url"]
             rows.append(dict(id=f'{source["key"]}-{page}-{part}', model=source["model"],

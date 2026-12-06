@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "fixture": "100% sintética",
+  "http": 200,
+  "expectativa": "LAB-247 e citação remontada pelo manifesto",
+  "response": {
+    "status": "respondida",
+    "answer": "Para o equipamento fictício, o código de diagnóstico para a luz azul piscante é LAB-247, ressaltando que este código pertence apenas à simulação e não é um código real da Epson. [1]",
+    "citations": [
+      {
+        "title": "Epson L3250/L3251 — Manual do usuário",
+        "page": 180,
+        "url": "https://files.support.epson.com/docid/cpd6/cpd60187.pdf#page=180"
+      }
+    ],
+    "mode": "gemini-3.1-flash-lite · embeddinggemma · PGlite/pgvector",
+    "laboratory": {
+      "model": "Epson L3250/L3251",
+      "embedding": "embeddinggemma",
+      "threshold": 0.46,
+      "topK": 5,
+      "hits": [
+        {
+          "id": "epson-180-0",
+          "similarity": 0.7432956558533343,
+          "matches": 4,
+          "title": "Epson L3250/L3251 — Manual do usuário",
+          "page": 180,
+          "url": "https://files.support.epson.com/docid/cpd6/cpd60187.pdf#page=180",
+          "score": 0.6581421763046673
+        }
+      ]
+    }
+  }
+}

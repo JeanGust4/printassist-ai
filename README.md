@@ -12,6 +12,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\scripts\fetch-manuals.ps1
 .\.venv\Scripts\python.exe scripts\ingest.py
+.\scripts\start-ollama.ps1
 npm.cmd run dev
 ```
 
@@ -19,11 +20,15 @@ Abra [PrintAssist AI em localhost](http://127.0.0.1:3000). Se os quatro arquivos
 
 Em outro terminal, rode `npm.cmd run check` e `npm.cmd test`. A matriz grava docs/resultados-local.json. Para outra porta ou outro modo, passe a URL e o caminho de saída, por exemplo `npm.cmd test -- http://127.0.0.1:3001 docs/resultados-neural.json`.
 
-## Modos de execução
+## Busca e geração local
 
-O modo padrão usa PostgreSQL em memória com PGlite e pgvector. A busca combina o índice textual e a similaridade cosseno dos vetores esparsos projetados em 384 dimensões por hashing. A resposta usa sínteses em português revisadas contra os manuais. A cobertura deste modo está descrita em data/evidence.json.
+O aplicativo recupera trechos do manual do modelo selecionado com pesquisa lexical em PostgreSQL e similaridade em pgvector. O EmbeddingGemma gera vetores de 384 dimensões. O Gemini 3.1 Flash-Lite recebe a pergunta e até cinco trechos recuperados e redige a resposta com referências. O servidor valida os identificadores e monta os links pelo manifesto.
 
-Para comparar com um modelo local, rode .\scripts\start-ollama.ps1 a partir da raiz se o runtime portátil estiver na pasta runtime/ollama. Alternativamente, inicie o Ollama em 127.0.0.1:11434 com `OLLAMA_NO_CLOUD=1`, baixe `embeddinggemma` e `qwen2.5:1.5b` e copie .env.example para .env.local. Preencha `OLLAMA_EMBED_MODEL=embeddinggemma` e `OLLAMA_CHAT_MODEL=qwen2.5:1.5b`. Ao reiniciar a aplicação, ela reindexa o corpus e usa o modelo local para produzir texto com citações. A avaliação desse modo é independente da síntese revisada.
+### Ativar o Gemini
+
+Crie uma chave no [Google AI Studio](https://aistudio.google.com/apikey) em um projeto sem faturamento para usar a cota gratuita. Copie `.env.example` para `.env.local`, preencha `GEMINI_API_KEY` e reinicie o servidor Next.js. O Ollama continua necessário para gerar os embeddings locais. Para manter todo o processamento local, é possível selecionar `RAG_GENERATOR=ollama`.
+
+No modo Gemini, a pergunta e os trechos recuperados são enviados à API do Google. Use somente conteúdo cujo processamento externo você tem direito de autorizar. A modalidade gratuita pode usar entradas e saídas para melhorar os serviços. Consulte os [termos da API Gemini](https://aistudio.google.com/docs/terms) antes de enviar conteúdo real. A chave fica apenas no servidor.
 
 ## Supabase
 

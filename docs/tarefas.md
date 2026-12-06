@@ -56,3 +56,11 @@
 ## Atolamento da Epson L3250/L3251
 
 - Incluídas as páginas 180 a 183 do manual, com orientação revisada para atolamento e aviso de segurança. A frase exata da captura e uma variante passaram no modo padrão, com citação à página 180. A matriz acadêmica permaneceu em 10/10. Registro em docs/resultados-atolamento-epson.json.
+
+## Geração dinâmica e integração Gemini
+
+- O fluxo de consulta deixou de usar respostas cadastradas. A primeira avaliação do Qwen com trechos brutos obteve 5/10, com problemas de completude e mistura de regiões na pergunta HP. A execução histórica foi preservada separadamente.
+- Gemini 3.1 Flash-Lite é o gerador padrão. EmbeddingGemma e pgvector executam localmente. A camada de resposta valida IDs de evidência e monta os links no servidor.
+- Compilação, validação de tipos, contrato do provedor simulado e comportamento HTTP sem chave foram verificados. A matriz com Gemini real depende de uma chave válida no arquivo .env.local. Nenhum conteúdo real foi enviado na validação.
+
+- Chave criada no projeto gratuito do Google AI Studio e salva em .env.local, ignorado pelo Git. A API real retornou HTTP 200 no teste sintético, e o fluxo completo EmbeddingGemma, pgvector e Gemini 3.1 Flash-Lite também passou com acervo isolado fictício. Nenhum trecho dos manuais foi enviado durante a validação. Evidência em docs/evidencias/gemini-fluxo-sintetico.json.
