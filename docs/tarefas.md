@@ -52,3 +52,7 @@
 
 - O campo agora oferece um exemplo por modelo, incluindo toner da HP M404 no Brasil. Editar a pergunta ou mudar o modelo limpa o resultado e o rastro anteriores.
 - Edge confirmou a resposta da HP com a citação à página 50 e a limpeza de resultados ao editar o formulário. A matriz HTTP do modo padrão passou 10/10 e as cinco regressões passaram.
+
+## Atolamento da Epson L3250/L3251
+
+- Incluídas as páginas 180 a 183 do manual, com orientação revisada para atolamento e aviso de segurança. A frase exata da captura e uma variante passaram no modo padrão, com citação à página 180. A matriz acadêmica permaneceu em 10/10. Registro em docs/resultados-atolamento-epson.json.

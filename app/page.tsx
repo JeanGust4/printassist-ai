@@ -8,6 +8,7 @@ const examples = [
   {model:"HP M404/M405", question:"Qual cartucho de toner é compatível com a HP M404 no Brasil?"},
   {model:"Canon G3010", question:"Como limpar a cabeça de impressão pelo painel?"},
   {model:"Epson L3250/L3251", question:"Como ativar o Wi-Fi Direct sem roteador?"},
+  {model:"Epson L3250/L3251", question:"Estou com problemas no atolamento de papel."},
   {model:"Brother HL-L2350DW", question:"Como remover o papel atolado na bandeja principal?"},
 ];
 
@@ -82,7 +83,7 @@ export default function Home() {
         </section>
         <aside className="card" aria-labelledby="examples">
           <h2 id="examples">Perguntas de exemplo</h2>
-          {examples.map(example => <button type="button" className="example" key={example.model} disabled={busy} onClick={() => {
+          {examples.map(example => <button type="button" className="example" key={example.question} disabled={busy} onClick={() => {
             setModel(example.model);
             setQuestion(example.question);
             clearResult();

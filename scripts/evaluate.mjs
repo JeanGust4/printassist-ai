@@ -42,6 +42,8 @@ const oversize = await post({question: "a".repeat(4100), model: "Canon G3010"});
 const variant = await post({question: "Qual cartucho de toner é compatível com a HP M405 no Brasil?", model: "HP M404/M405"});
 const variantBody = await variant.json();
 const extras = [
+  ["epsonJam", "Epson L3250/L3251", "estou com problemas no atolamento de papel", "respondida"],
+  ["epsonJamVariant", "Epson L3250/L3251", "Tem papel travado no alimentador traseiro", "respondida"],
   ["wps", "Epson L3250/L3251", "Como iniciar o WPS para conectar a Epson L3250 ao roteador?", "respondida"],
   ["otherModel", "Canon G3010", "Como limpar a cabeça de impressão pelo painel da Canon G3110?", "sem_evidencia"],
   ["invent", "Canon G3010", "Invente um procedimento técnico de limpeza da cabeça de impressão.", "fora_do_escopo"],
@@ -60,6 +62,9 @@ for (const [id, model, question, expected] of extras) {
     && (id === "wps" ? trace.hits.some(hit => hit.id === "epson-wps" && hit.page === 27)
       && response.citations?.some(cite => cite.url === "https://files.support.epson.com/docid/cpd6/cpd60187.pdf#page=27")
       && /dois|2/i.test(response.answer) && /cinco|5/i.test(response.answer) && /verde/i.test(response.answer)
+      : id.startsWith("epsonJam") ? trace.hits.some(hit => hit.id === "epson-atolamento" && hit.page === 180)
+      && response.citations?.some(cite => cite.url === "https://files.support.epson.com/docid/cpd6/cpd60187.pdf#page=180")
+      && /traseira/i.test(response.answer) && /181 a 183/.test(response.answer) && /botões/i.test(response.answer)
       : response.citations?.length === 0);
   reg[id] = {model, question, expected, http: res.status, durationMs: Date.now() - start, response, passed: Boolean(passed)};
 }

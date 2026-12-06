@@ -136,5 +136,29 @@
       "alternadamente",
       "verde"
     ]
+  },
+  {
+    "id": "epson-atolamento",
+    "source": "epson",
+    "page": 180,
+    "topics": [
+      "atolamento",
+      "atolado",
+      "papel preso",
+      "papel travado",
+      "obstrução do papel",
+      "enroscou"
+    ],
+    "terms": "atolamento atolado papel preso travado obstrução enroscou alimentador traseiro remover retirar",
+    "answer": "Cancele o trabalho de impressão, se necessário. Se o papel estiver visível no alimentador traseiro, retire-o com cuidado pela abertura de alimentação traseira. Se o papel continuar preso no interior, siga as etapas ilustradas nas páginas 181 a 183 do manual. Não pressione os botões com a mão dentro da impressora e mantenha o equipamento na posição normal para evitar vazamento de tinta.",
+    "critical": [
+      "cancele",
+      "traseira",
+      "cuidado",
+      "181",
+      "183",
+      "botões",
+      "posição normal"
+    ]
   }
 ]

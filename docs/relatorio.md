@@ -15,14 +15,14 @@ O suporte é voltado a usuários e técnicos iniciantes que precisam identificar
 
 ## Fontes
 
-O corpus contém **42 páginas úteis em PDF e uma seção HTML**, em **71 trechos extraídos**. A numeração no aplicativo corresponde à posição no leitor de PDF. O manifesto registra os intervalos selecionados e o inventário registra páginas efetivamente extraídas e o hash SHA-256. As fontes foram publicadas para consulta nos canais dos fabricantes. O projeto mantém os textos brutos e os manuais fora do versionamento. Licenças de redistribuição ou de processamento em serviço hospedado ainda precisam de confirmação.
+O corpus contém **46 páginas úteis em PDF e uma seção HTML**, em **75 trechos extraídos**. A numeração no aplicativo corresponde à posição no leitor de PDF. O manifesto registra os intervalos selecionados e o inventário registra páginas efetivamente extraídas e o hash SHA-256. As fontes foram publicadas para consulta nos canais dos fabricantes. O projeto mantém os textos brutos e os manuais fora do versionamento. Licenças de redistribuição ou de processamento em serviço hospedado ainda precisam de confirmação.
 
 | Fabricante | Fonte | Cobertura selecionada |
 | --- | --- | --- |
 | HP | [Guia LaserJet Pro M304/M305, M404/M405](https://h10032.www1.hp.com/ctg/Manual/c06177619.pdf) | 12 páginas em português sobre toner e atolamentos |
 | Canon | [Manual G3010, limpeza da cabeça](https://ij.manual.canon/ij/webmanual/Manual/All/G3010%20series/PT/UG/ug_m_01_04_c.html) | Uma seção em português |
 | Brother | [Guia HL-L2350DW](https://support.brother.com/g/b/files/dlf/doc100810/cv_hll2310d_use_oug_c.pdf) | 13 páginas em inglês sobre atolamentos e suprimentos |
-| Epson | [Manual L3250/L3251](https://files.support.epson.com/docid/cpd6/cpd60187.pdf) | 17 páginas em português sobre Wi-Fi e cabeçote |
+| Epson | [Manual L3250/L3251](https://files.support.epson.com/docid/cpd6/cpd60187.pdf) | 21 páginas em português sobre Wi-Fi, cabeçote e atolamentos |
 
 ## Limites
 
