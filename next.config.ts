@@ -1,3 +1,3 @@
 import type { NextConfig } from "next";
-const config: NextConfig = {serverExternalPackages: ["@electric-sql/pglite", "@electric-sql/pglite-pgvector", "postgres"], turbopack: {root: process.cwd()}, agentRules: false, experimental: {agentUpgrade: false}, outputFileTracingExcludes: {"/api/ask": ["./data/manuals/**/*", "./data/corpus.local.json", "./backups/**/*", "./.env*"]}, poweredByHeader: false};
+const config: NextConfig = {serverExternalPackages: ["@electric-sql/pglite", "@electric-sql/pglite-pgvector", "postgres"], turbopack: {root: process.cwd()}, agentRules: false, experimental: {agentUpgrade: false}, outputFileTracingExcludes: {"/api/ask": ["./data/manuals/**/*", "./data/corpus.local.json", "./backups/**/*", "./.env*"]}, outputFileTracingIncludes: {"/api/ask": ["./lib/search.sql", "./supabase/schema.sql", "./node_modules/@electric-sql/pglite/dist/**/*", "./node_modules/@electric-sql/pglite-pgvector/dist/**/*"]}, poweredByHeader: false};
 export default config;

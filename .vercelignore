@@ -1,0 +1,16 @@
+/.git
+/.next
+/.env*
+/.vercel
+/node_modules
+/runtime
+/backups
+/docs
+/scripts
+/.venv
+/data/manuals
+/data/corpus.local.json
+/CONTEXTO_PRINTASSIST_AI.md
+/Guia_Didatico_RAG_Engenharia_IA.pdf
+*.log
+*.tsbuildinfo

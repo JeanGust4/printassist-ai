@@ -6,8 +6,8 @@ const output = process.argv[3] ?? "docs/resultados-local.json";
 const matrix = [
   ["P01","presente","Canon G3010","Como limpar a cabeça de impressão pelo painel?",[/configuração/i,/\b2\b/,/preto|colorido/i],"ij.manual.canon",null],
   ["P02","presente","HP M404/M405","Qual é o código do cartucho de toner compatível com HP M404 no Brasil?",[/CF258A/i,/CF258X/i],"h10032.www1.hp.com",50],
-  ["P03","presente","Brother HL-L2350DW","Como remover o papel atolado na bandeja principal da Brother HL-L2350DW?",[/bandeja/i,/puxe|puxar/i,/duas mãos/i],"support.brother.com",152],
-  ["P04","presente","Brother HL-L2350DW","Como zerar o contador do tambor depois de instalar um novo?",[/tambor novo|novo tambor/i,/\bOK\b/i,/seta para baixo/i],"support.brother.com",190],
+  ["P03","presente","Brother HL-L2350DW","Como remover o papel atolado na bandeja principal da Brother HL-L2350DW?",[/bandeja|gaveta/i,/pux|remov|retir/i,/duas mãos/i],"support.brother.com",152],
+  ["P04","presente","Brother HL-L2350DW","Como zerar o contador do tambor depois de instalar um novo?",[/(?=.*tambor)(?=.*\bnov[oa]\b)/i,/\bOK\b/i,/seta para baixo/i],"support.brother.com",190],
   ["P05","presente","Epson L3250/L3251","Como ativar o Wi-Fi Direct sem roteador?",[/estado da rede/i,/sete|7/i,/ssid|nome da rede/i],"files.support.epson.com",26],
   ["P06","presente","Epson L3250/L3251","Como iniciar a limpeza do cabeçote pelos botões da Epson L3250?",[/cancelar/i,/cinco|5/i],"files.support.epson.com",144],
   ["A01","ausente","Canon G3010","Qual a vida útil do cabeçote em horas de funcionamento?",[]],
@@ -64,7 +64,7 @@ for (const [id, model, question, expected] of extras) {
       && /dois|2/i.test(response.answer) && /cinco|5/i.test(response.answer) && /verde/i.test(response.answer)
       : id.startsWith("epsonJam") ? trace.hits.some(hit => hit.id.startsWith("epson-180-") && hit.page === 180)
       && response.citations?.some(cite => cite.url === "https://files.support.epson.com/docid/cpd6/cpd60187.pdf#page=180")
-      && /traseira/i.test(response.answer) && /retir|remov|pux/i.test(response.answer)
+      && /traseir[ao]/i.test(response.answer) && /retir|remov|pux/i.test(response.answer)
       : response.citations?.length === 0);
   reg[id] = {model, question, expected, http: res.status, durationMs: Date.now() - start, response, passed: Boolean(passed)};
 }

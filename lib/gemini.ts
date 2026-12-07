@@ -30,3 +30,26 @@ export async function generateGemini(system: string, prompt: string, schema: obj
     throw new GeminiUnavailable();
   }
 }
+
+export const geminiEmbeddingModel = "gemini-embedding-001";
+export async function embedWithGemini(values: string[], query = false): Promise<number[][]> {
+  const key = getGeminiKey();
+  try {
+    const model = "models/" + geminiEmbeddingModel;
+    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/" + model + ":batchEmbedContents", {
+      method: "POST", headers: {"Content-Type": "application/json", "x-goog-api-key": key},
+      signal: AbortSignal.timeout(18000),
+      body: JSON.stringify({requests: values.map(text => ({model, content: {parts:[{text}]},
+        taskType: query ? "RETRIEVAL_QUERY" : "RETRIEVAL_DOCUMENT", outputDimensionality:384}))}),
+    });
+    if (!response.ok) throw new Error("Falha ao gerar embeddings");
+    const data = await response.json() as {embeddings?: {values: number[]}[]};
+    const rows = data.embeddings?.map(item => item.values);
+    if (!rows || rows.length !== values.length || rows.some(vector => vector.length !== 384 || vector.some(value => !Number.isFinite(value)))) {
+      throw new Error("Vetores incompatíveis");
+    }
+    return rows;
+  } catch {
+    throw new GeminiUnavailable();
+  }
+}

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState, type FormEvent } from "react";
 import type { Answer } from "../lib/rag";
 import sources from "../data/sources.json";
+import { HeroNetwork } from "./hero-network";
 
 const examples = [
   {model:"HP M404/M405", question:"Qual cartucho de toner é compatível com a HP M404 no Brasil?"},
@@ -80,14 +81,15 @@ export default function Home() {
         <nav aria-label="Navegação principal">
           <a href="#fontes">Biblioteca técnica</a>
           <button type="button" className="theme-toggle" aria-label="Modo escuro" aria-pressed={dark} title={dark ? "Ativar modo claro" : "Ativar modo escuro"} onClick={toggleTheme}>
-            <span aria-hidden="true">{dark ? "☀" : "☾"}</span>
+            <span className={dark ? "theme-sun" : "theme-moon"} aria-hidden="true"/>
           </button>
         </nav>
       </div>
     </header>
     <main className="frame" id="inicio">
       <section className="hero" aria-labelledby="intro">
-        <div>
+        <HeroNetwork/>
+        <div className="hero-copy">
           <h1 id="intro">Suporte técnico<br/>para <em>impressoras.</em></h1>
           <p>Descreva o problema e receba uma orientação com referências ao manual do seu modelo.</p>
         </div>
@@ -110,7 +112,8 @@ export default function Home() {
               <textarea id="question" placeholder="Descreva o sintoma, a mensagem de erro ou o procedimento que procura."
                 value={question} onChange={event => {setQuestion(event.target.value); clearResult();}}
                 onKeyDown={event => {if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {event.preventDefault(); if (canSubmit) event.currentTarget.form?.requestSubmit();}}}
-                required minLength={4} maxLength={800} rows={4} disabled={busy}/>
+                aria-describedby="question-privacy" required minLength={4} maxLength={800} rows={4} disabled={busy}/>
+              <small id="question-privacy" className="field-note">Evite incluir dados pessoais ou sigilosos na consulta.</small>
             </div>
             <div className="form-footer">
               <label className="lab-toggle"><input type="checkbox" checked={laboratory} onChange={event => setLaboratory(event.target.checked)} disabled={busy}/> Mostrar laboratório RAG</label>
@@ -169,6 +172,6 @@ export default function Home() {
         </li>)}</ul>
       </section>
     </main>
-    <footer><div className="frame">PrintAssist AI · Projeto acadêmico de Engenharia de Inteligência Artificial</div></footer>
+    <footer><div className="frame"><span>PrintAssist AI · Projeto acadêmico de Engenharia de Inteligência Artificial</span><a href="/apresentacao.html">Apresentação do projeto</a></div></footer>
   </>;
 }

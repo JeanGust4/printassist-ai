@@ -1,5 +1,9 @@
 # Matriz acadêmica
 
+## Resultado da entrega publicada
+
+A matriz atual com o Gemini real em produção obteve **10/10**. As 7 regressões adicionais e os controles HTTP também passaram. Confira o [relatório da entrega](entrega.md) e as [respostas da Vercel](resultados-vercel.json). As seções abaixo preservam o histórico de desenvolvimento.
+
 O script scripts/evaluate.mjs envia perguntas pela rota HTTP usada pelo formulário. Casos presentes exigem um resultado técnico, os fatos centrais e a fonte correta. Os demais exigem o estado previsto e ausência de citações. As respostas completas, latências e códigos HTTP estão em [resultados-local.json](resultados-local.json).
 
 | Caso | Cenário | Evidência ou comportamento esperado | Execução local |

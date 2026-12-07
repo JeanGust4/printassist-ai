@@ -13,3 +13,6 @@ Guia_Didatico_RAG_Engenharia_IA.pdf
 
 .venv/
 runtime/
+
+.vercel/
+CONTEXTO_PRINTASSIST_AI.md

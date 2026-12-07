@@ -69,3 +69,9 @@
 
 - Aplicados hierarquia de painéis, navegação clara, atalhos contextuais e estados de consulta. A paleta azul e clara permanece. A abertura ganhou botão de consulta e uma imagem original de impressora em WebP de aproximadamente 18 KB.
 - Compilação e TypeScript aprovados. O Edge em 1440, 390 e 320 px verificou a imagem, a navegação sem transbordamento e os estados de consulta, fonte, laboratório RAG e erro com API simulada. Nenhum conteúdo foi enviado ao Gemini neste teste de front-end.
+
+## Publicação acadêmica
+
+- O cabeçalho voltou a oferecer somente o acesso à biblioteca e o controle de tema. A abertura usa uma rede original em perspectiva e gradientes OKLCH. O efeito acompanha o ponteiro e respeita a preferência de movimento reduzido.
+- Produção publicada em https://printassist-ai.vercel.app. O perfil da Vercel usa 18 notas próprias, Gemini Embedding 001 e Gemini 3.1 Flash-Lite. O teste de produção registrou 10/10 e 7 regressões aprovadas.
+- Código, relatório, matriz, diário de validação e apresentação reunidos para entrega no repositório privado do GitHub. A credencial, os manuais originais e o corpus local continuam ignorados.

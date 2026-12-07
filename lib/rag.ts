@@ -4,7 +4,9 @@ import { PGlite } from "@electric-sql/pglite";
 import { vector } from "@electric-sql/pglite-pgvector";
 import postgres from "postgres";
 import sources from "../data/sources.json";
-import { generateGemini, getGeminiKey, geminiModel } from "./gemini";
+import hostedCorpus from "../data/corpus.hosted.json";
+import hostedVectors from "../data/embeddings.hosted.json";
+import { embedWithGemini, generateGemini, getGeminiKey, geminiEmbeddingModel, geminiModel } from "./gemini";
 
 type Passage = {id: string; model: string; title: string; page: number | null; url: string; content: string};
 type Hit = {id: string; similarity: number; matches: number};
@@ -16,8 +18,9 @@ export type Answer = {status: Status; answer: string; mode: string; citations: C
 const normalize = (value: string) => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const tokens = (value: string) => normalize(value).match(/[a-z0-9]{3,}/g) ?? [];
 const stop = new Set("como qual onde posso para pelo minha meu uma por com esta este isso que dos das sem quero impressora modelo".split(" "));
-const embeddingModel = process.env.OLLAMA_EMBED_MODEL || "embeddinggemma";
-const localGeneration = process.env.RAG_GENERATOR === "ollama";
+const hosted = process.env.VERCEL === "1" || process.env.RAG_CORPUS === "hosted";
+const embeddingModel = hosted ? geminiEmbeddingModel : process.env.OLLAMA_EMBED_MODEL || "embeddinggemma";
+const localGeneration = !hosted && process.env.RAG_GENERATOR === "ollama";
 const chatModel = localGeneration ? process.env.OLLAMA_CHAT_MODEL || "qwen2.5:1.5b" : geminiModel;
 const threshold = 0.46;
 
@@ -44,7 +47,8 @@ async function ollama<T>(path: string, body: object): Promise<T> {
   }
 }
 
-async function embeddings(values: string[]): Promise<number[][]> {
+async function embeddings(values: string[], query = false): Promise<number[][]> {
+  if (hosted) return embedWithGemini(values, query);
   const {embeddings: rows} = await ollama<{embeddings: number[][]}>("embed", {
     model: embeddingModel, input: values, dimensions: 384,
   });
@@ -80,13 +84,17 @@ async function openIndex() {
   const [schema, search, corpus] = await Promise.all([
     readFile(join(process.cwd(), "supabase/schema.sql"), "utf8"),
     readFile(join(process.cwd(), "lib/search.sql"), "utf8"),
-    readFile(join(process.cwd(), "data/corpus.local.json"), "utf8").then(value => validateCorpus(JSON.parse(value))),
+    hosted ? validateCorpus(hostedCorpus) : readFile(join(process.cwd(), "data/corpus.local.json"), "utf8").then(value => validateCorpus(JSON.parse(value))),
   ]);
   const chunks = corpus;
   const records: unknown[][] = [];
   for (let i = 0; i < chunks.length; i += 16) {
     const batch = chunks.slice(i, i + 16);
-    const vectors = await embeddings(batch.map(item => item.content));
+    const vectors = hosted ? batch.map(item => {
+      const vector = (hostedVectors as Record<string, number[]>)[item.id];
+      if (vector?.length !== 384) throw new Error("Índice hospedado desatualizado");
+      return vector;
+    }) : await embeddings(batch.map(item => item.content));
     for (const [index, item] of batch.entries()) {
       records.push([item.id, item.model, [...new Set(tokens(item.content))].join(" "), JSON.stringify(vectors[index])]);
     }
@@ -155,7 +163,7 @@ async function resolveQuestion(question: string, model: string,
   const terms = [...new Set([...keywords, ...searchVocabulary.filter(group => group.some(word => keywords.includes(word))).flat()])];
   if (!localGeneration) getGeminiKey();
   const db = await index();
-  const [embedding] = await embeddings([question]);
+  const [embedding] = await embeddings([question], true);
   const candidates = db.corpus.filter(item => item.model === model);
   const rawHits = await db.query([JSON.stringify(embedding), terms, model, candidates.map(item => item.id), threshold]);
   inspect?.(rawHits, candidates, terms.length);

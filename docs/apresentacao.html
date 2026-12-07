@@ -38,7 +38,7 @@ button:disabled{opacity:.5}
 </article>
 <article hidden>
 <h2>O acervo técnico</h2>
-<p><strong>42 páginas úteis em PDF</strong> e uma seção HTML, convertidas em 71 trechos.</p>
+<p><strong>46 páginas úteis em PDF</strong> e uma seção HTML no acervo local. A versão publicada utiliza 18 notas técnicas originais vinculadas às fontes.</p>
 <ul><li>HP LaserJet Pro M404/M405</li><li>Canon G3010</li><li>Brother HL-L2350DW</li><li>Epson L3250/L3251</li></ul>
 <small>0:35–1:25 · Explique como fabricante, modelo e página foram preservados.</small>
 </article>
@@ -46,7 +46,7 @@ button:disabled{opacity:.5}
 <h2>Como a consulta funciona</h2>
 <p class="flow">Manual → Extração → Trechos → Busca híbrida → Resposta e fonte</p>
 <ul><li>Trechos de até 150 palavras, com 30 de sobreposição.</li><li>PostgreSQL e pgvector combinam palavras e cosseno, com filtro por modelo.</li><li>Trechos sem evidência suficiente produzem uma recusa.</li></ul>
-<small>1:25–2:40 · Explique a diferença entre hashing lexical e embedding neural. Mostre o modo usado na demonstração.</small>
+<small>1:25–2:40 · Explique o filtro por modelo, a busca vetorial e a validação da citação.</small>
 </article>
 <article hidden>
 <h2>Demonstração</h2>
@@ -55,9 +55,9 @@ button:disabled{opacity:.5}
 </article>
 <article hidden>
 <h2>Resultados e limites</h2>
-<p><strong>10/10 casos aprovados</strong> com PostgreSQL local, hashing e sínteses revisadas.</p>
-<ul><li>Seis respostas com fonte, duas lacunas reconhecidas e dois casos fora do escopo ou adversariais.</li><li>Os testes cobrem dez perguntas específicas. A qualidade em perguntas inéditas exige outra rodada de avaliação.</li><li>Modo neural com verificação dos passos: 10/10. Supabase preparado para validação remota.</li></ul>
-<small>4:50–6:30 · Mostre uma linha do resultado HTTP e registre o estágio do teste neural e do Supabase.</small>
+<p>A matriz acadêmica verifica seis perguntas com evidência, duas lacunas e duas tentativas fora de escopo.</p>
+<ul><li>Seis respostas com fonte, duas lacunas reconhecidas e dois casos fora do escopo ou adversariais.</li><li>Os testes cobrem dez perguntas específicas. A qualidade em perguntas inéditas exige outra rodada de avaliação.</li><li>A versão publicada usa o Gemini, PostgreSQL e pgvector no servidor. A matriz de produção está no relatório de entrega.</li></ul>
+<small>4:50–6:30 · Mostre a matriz de produção e explique os limites de cobertura.</small>
 </article>
 </main>
 <nav aria-label="Navegação da apresentação">

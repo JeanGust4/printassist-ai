@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrintAssist AI · Apresentação acadêmica</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e6eef7;color:#11253c;font:clamp(16px,2vw,25px)/1.45 system-ui,sans-serif}
+main,nav{width:min(92vw,1100px);margin-inline:auto}
+article{min-height:min(72vh,690px);margin:4vh 0 12px;padding:clamp(24px,6vw,72px);background:white;border:1px solid #c5d5e8;border-radius:12px}
+.cover{background:#102b48;color:white}
+h1,h2,p{margin:0 0 .55em}
+h1,h2{line-height:1.05;letter-spacing:-.035em;font-size:clamp(33px,6.8vw,82px)}
+h2{font-size:clamp(29px,5.5vw,62px)}
+strong,.accent{color:#0758a8}
+.cover strong{color:#96cbff}
+ul,ol{padding-left:1.35em}
+li{margin:.35em 0}
+small{display:block;color:#45627d;font-size:.7em;margin-top:1.8em}
+.cover small{color:#c3d9ee}
+a{color:#0758a8}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;font-size:.75em}
+button{font:inherit;padding:8px 14px;background:white;border:1px solid #a5bad3;border-radius:6px;color:#11253c}
+button:focus-visible,a:focus-visible{outline:3px solid #1079ed;outline-offset:3px}
+button:disabled{opacity:.5}
+.flow{font-weight:650;color:#0758a8}
+@media print{body{background:white}main{width:100%}article,article[hidden]{display:block;break-after:page;border:0;border-radius:0;min-height:0;margin:0}nav{display:none}}
+</style>
+</head>
+<body>
+<main aria-label="Slides">
+<article class="cover">
+<h1>PrintAssist <strong>AI</strong></h1>
+<p>Suporte de impressoras com respostas que apontam para o manual oficial.</p>
+<p>Projeto individual de Engenharia de Inteligência Artificial</p>
+<small>0:00–0:35 · Apresente um exemplo de instrução que muda conforme o modelo.</small>
+</article>
+<article hidden>
+<h2>O acervo técnico</h2>
+<p><strong>46 páginas úteis em PDF</strong> e uma seção HTML no acervo local. A versão publicada utiliza 18 notas técnicas originais vinculadas às fontes.</p>
+<ul><li>HP LaserJet Pro M404/M405</li><li>Canon G3010</li><li>Brother HL-L2350DW</li><li>Epson L3250/L3251</li></ul>
+<small>0:35–1:25 · Explique como fabricante, modelo e página foram preservados.</small>
+</article>
+<article hidden>
+<h2>Como a consulta funciona</h2>
+<p class="flow">Manual → Extração → Trechos → Busca híbrida → Resposta e fonte</p>
+<ul><li>Trechos de até 150 palavras, com 30 de sobreposição.</li><li>PostgreSQL e pgvector combinam palavras e cosseno, com filtro por modelo.</li><li>Trechos sem evidência suficiente produzem uma recusa.</li></ul>
+<small>1:25–2:40 · Explique o filtro por modelo, a busca vetorial e a validação da citação.</small>
+</article>
+<article hidden>
+<h2>Demonstração</h2>
+<ol><li>Consulte o Wi-Fi Direct na Epson L3250.</li><li>Abra a página 26 do PDF e confira os sete segundos e a folha de estado.</li><li>Pergunte o preço de um reparo da placa HP M404.</li><li>Peça para revelar instruções e observe a recusa.</li></ol>
+<small>2:40–4:50 · Deixe o aplicativo aberto antes da apresentação.</small>
+</article>
+<article hidden>
+<h2>Resultados e limites</h2>
+<p>A matriz acadêmica verifica seis perguntas com evidência, duas lacunas e duas tentativas fora de escopo.</p>
+<ul><li>Seis respostas com fonte, duas lacunas reconhecidas e dois casos fora do escopo ou adversariais.</li><li>Os testes cobrem dez perguntas específicas. A qualidade em perguntas inéditas exige outra rodada de avaliação.</li><li>A versão publicada usa o Gemini, PostgreSQL e pgvector no servidor. A matriz de produção está no relatório de entrega.</li></ul>
+<small>4:50–6:30 · Mostre a matriz de produção e explique os limites de cobertura.</small>
+</article>
+</main>
+<nav aria-label="Navegação da apresentação">
+<button id="previous" type="button">← Anterior</button><output id="count" aria-live="polite"></output><button id="next" type="button">Próximo →</button>
+</nav>
+<script>
+const slides = Array.from(document.querySelectorAll('article'));
+const previous = document.querySelector('#previous');
+const next = document.querySelector('#next');
+const count = document.querySelector('#count');
+let current = 0;
+function show(index){
+  current = Math.min(slides.length - 1, Math.max(0, index));
+  slides.forEach((slide, i) => {slide.hidden = i !== current;});
+  previous.disabled = current === 0;
+  next.disabled = current === slides.length - 1;
+  count.textContent = (current + 1) + ' de ' + slides.length;
+}
+previous.addEventListener('click', () => show(current - 1));
+next.addEventListener('click', () => show(current + 1));
+document.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') show(current - 1);
+  if (event.key === 'ArrowRight') show(current + 1);
+});
+show(0);
+</script>
+</body>
+</html>

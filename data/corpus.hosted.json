@@ -1,0 +1,110 @@
+[
+  {
+    "id": "hp-50-0",
+    "model": "HP M404/M405",
+    "page": 50,
+    "content": "Compatibilidade de toner para o Brasil, na região América Latina. A HP LaserJet Pro M404 usa HP 58A (CF258A) padrão ou HP 58X (CF258X) de alto rendimento. A indicação é específica para M304/M404 e para a região citada."
+  },
+  {
+    "id": "hp-50-1",
+    "model": "HP M404/M405",
+    "page": 50,
+    "content": "Toner fraco na M404 ou M405: antes de trocar, é possível redistribuir o toner. Retire o cartucho e movimente-o com cuidado em torno do eixo horizontal. Recoloque o cartucho e feche a tampa. Substitua-o se a distribuição já não recuperar a qualidade."
+  },
+  {
+    "id": "hp-53-0",
+    "model": "HP M404/M405",
+    "page": 53,
+    "content": "Etapa de troca de toner: a porta frontal dá acesso ao cartucho usado. Remova o cartucho pela abertura e prepare o novo pacote pela lingueta de abertura. Consulte a sequência ilustrada do manual."
+  },
+  {
+    "id": "hp-101-0",
+    "model": "HP M404/M405",
+    "page": 101,
+    "content": "Atolamento de papel na bandeja 1 da M404/M405: retire a folha com um movimento lento para fora da máquina. A bandeja 2 exige outro procedimento, iniciado retirando a bandeja."
+  },
+  {
+    "id": "brother-152-0",
+    "model": "Brother HL-L2350DW",
+    "page": 152,
+    "content": "Papel preso na bandeja principal da HL-L2350DW: retire a gaveta inteira, remova a folha devagar para baixo usando as duas mãos, solte a pilha de folhas, ajuste as guias e respeite a marca de quantidade. Encaixe novamente a gaveta."
+  },
+  {
+    "id": "brother-186-0",
+    "model": "Brother HL-L2350DW",
+    "page": 186,
+    "content": "A Brother tem cartucho e tambor separados. Para a instalação do toner, ligue a máquina, abra a tampa frontal, retire o conjunto e solte o toner pela trava verde. Retire a proteção do cartucho novo e encaixe-o até que fique travado."
+  },
+  {
+    "id": "brother-188-0",
+    "model": "Brother HL-L2350DW",
+    "page": 188,
+    "content": "Para trocar o tambor, abra o painel frontal com a máquina ligada e retire o conjunto. Separe o toner com a trava verde, transfira o cartucho para o tambor novo e confirme o encaixe antes de reinstalar o conjunto."
+  },
+  {
+    "id": "brother-190-0",
+    "model": "Brother HL-L2350DW",
+    "page": 190,
+    "content": "O contador do tambor só deve ser zerado após instalar um tambor novo. Com a impressora ligada e a tampa frontal fechada, pressione OK junto da seta para cima, confirme Drum com OK e selecione a seta para baixo para zerar."
+  },
+  {
+    "id": "epson-26-0",
+    "model": "Epson L3250/L3251",
+    "page": 26,
+    "content": "Conexão direta sem roteador, Wi-Fi Direct: mantenha Wi-Fi pressionado e aperte Estado da rede até as luzes piscarem alternadamente, depois solte. Segure Estado da rede por cerca de sete segundos para imprimir a folha. O nome SSID e a senha estão na seção Wi-Fi Direct dessa folha."
+  },
+  {
+    "id": "epson-27-0",
+    "model": "Epson L3250/L3251",
+    "page": 27,
+    "content": "Conexão WPS: inicie o WPS no roteador e, antes de dois minutos, segure Wi-Fi da impressora por cerca de cinco segundos até as luzes piscarem alternadamente. A luz Wi-Fi verde indica que a conexão foi estabelecida."
+  },
+  {
+    "id": "epson-27-1",
+    "model": "Epson L3250/L3251",
+    "page": 27,
+    "content": "A folha de estado da rede sai ao manter Estado da rede pressionado por sete segundos ou mais. Um toque curto nesse botão imprime o relatório de conexão de rede, que é diferente da folha de estado."
+  },
+  {
+    "id": "epson-139-0",
+    "model": "Epson L3250/L3251",
+    "page": 139,
+    "content": "Teste de jatos pelos botões: com papel comum carregado e a máquina desligada, segure Cancelar enquanto liga a impressora. Solte ao ligar e aguarde o padrão dos jatos sair."
+  },
+  {
+    "id": "epson-144-0",
+    "model": "Epson L3250/L3251",
+    "page": 144,
+    "content": "Limpeza normal do cabeçote no painel: confirme que o painel não indica erro, coloque papel comum e mantenha Cancelar pressionado por cinco segundos. A luz de alimentação pisca durante o ciclo. Não desligue a impressora nem abra a tampa frontal até terminar."
+  },
+  {
+    "id": "epson-180-0",
+    "model": "Epson L3250/L3251",
+    "page": 180,
+    "content": "Atolamento, obstrução ou papel preso na entrada traseira: se necessário, cancele a impressão no computador. Se a folha estiver no alimentador traseiro e estiver acessível, retire-a com cuidado pela abertura traseira. Se continuar presa no interior, consulte a sequência ilustrada das páginas 181 a 183."
+  },
+  {
+    "id": "epson-182-0",
+    "model": "Epson L3250/L3251",
+    "page": 182,
+    "content": "Precaução ao retirar papel do interior da L3250/L3251: não acione botões com a mão dentro da impressora e evite encostar em partes salientes."
+  },
+  {
+    "id": "epson-183-0",
+    "model": "Epson L3250/L3251",
+    "page": 183,
+    "content": "Durante a retirada de papel preso, conserve a Epson na posição horizontal para evitar que a tinta vaze. Feche o scanner e a tampa frontal ao terminar e recarregue o papel corretamente."
+  },
+  {
+    "id": "canon-None-0",
+    "model": "Canon G3010",
+    "page": null,
+    "content": "Limpeza do cabeçote ou cabeça de impressão da G3010 pelo painel: ligue a máquina, pressione Configuração e use o botão mais até aparecer 2 no visor. Inicie com Preto ou Colorido. Espere a luz de alimentação parar de piscar e imprima a folha de verificação de ejetores."
+  },
+  {
+    "id": "canon-None-1",
+    "model": "Canon G3010",
+    "page": null,
+    "content": "A rotina de limpeza da cabeça de impressão consome tinta. O manual a recomenda quando o teste de ejetores mostra falhas ou linhas brancas. Se duas limpezas normais não resolverem, o manual orienta consultar a limpeza profunda."
+  }
+]

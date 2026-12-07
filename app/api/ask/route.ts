@@ -3,7 +3,10 @@ import { answerQuestion, LocalModelUnavailable } from "../../../lib/rag";
 import sources from "../../../data/sources.json";
 
 export const runtime = "nodejs";
+export const maxDuration = 55;
 export async function POST(request: Request) {
+  const origin = request.headers.get("origin");
+  if (origin && origin !== new URL(request.url).origin) return Response.json({error: "Origem da consulta inválida."}, {status: 403});
   const reader = request.body?.getReader();
   const decoder = new TextDecoder();
   let payload = "";
