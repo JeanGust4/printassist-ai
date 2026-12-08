@@ -39,6 +39,10 @@ Crie `.env.local` a partir de `.env.example` e configure `GEMINI_API_KEY` soment
 
 ## Verificação
 
+Forma mais simples, na pasta do projeto: `node scripts/rodar-matriz.mjs`. O script pede a chave do Gemini no terminal, sem exibi-la, grava `.env.local`, sobe o servidor, roda a matriz e encerra o servidor. O resultado vai para `docs/resultados-revisao.json`.
+
+Os comandos separados estão abaixo.
+
 ```powershell
 npm.cmd run build
 npm.cmd run check
