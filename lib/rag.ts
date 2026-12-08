@@ -23,6 +23,8 @@ const embeddingModel = hosted ? geminiEmbeddingModel : process.env.OLLAMA_EMBED_
 const localGeneration = !hosted && process.env.RAG_GENERATOR === "ollama";
 const chatModel = localGeneration ? process.env.OLLAMA_CHAT_MODEL || "qwen2.5:1.5b" : geminiModel;
 const threshold = 0.46;
+// TLS obrigatório com o Supabase. DATABASE_SSL=disable só serve a bancos locais de teste.
+const databaseSsl = process.env.DATABASE_SSL === "disable" ? false : "verify-full";
 
 const searchVocabulary = [
   ["atolamento", "atolado", "travado", "preso", "obstrucao", "enroscou", "jam", "jammed"],
@@ -33,6 +35,7 @@ const searchVocabulary = [
 ];
 
 export class LocalModelUnavailable extends Error {}
+export class IndexNotLoaded extends Error {}
 
 async function ollama<T>(path: string, body: object): Promise<T> {
   try {
@@ -86,30 +89,29 @@ async function openIndex() {
     readFile(join(process.cwd(), "lib/search.sql"), "utf8"),
     hosted ? validateCorpus(hostedCorpus) : readFile(join(process.cwd(), "data/corpus.local.json"), "utf8").then(value => validateCorpus(JSON.parse(value))),
   ]);
-  const chunks = corpus;
+  if (process.env.DATABASE_URL) {
+    // A aplicação só lê o índice. A carga fica em scripts/load-supabase.mjs, com um papel de escrita separado.
+    const db = postgres(process.env.DATABASE_URL, {max: 2, prepare: false, ssl: databaseSsl});
+    const ids = corpus.map(item => item.id);
+    const [{loaded}] = await db.unsafe<{loaded: number}[]>("select count(*)::int as loaded from printassist.chunks where id = any($1::text[])", [ids])
+      .catch(async error => { await db.end(); throw error; });
+    if (loaded !== ids.length) { await db.end(); throw new IndexNotLoaded(); }
+    return { corpus, query: (params: (string | string[] | number)[]) => db.unsafe<Hit[]>(search, params) };
+  }
   const records: unknown[][] = [];
-  for (let i = 0; i < chunks.length; i += 16) {
-    const batch = chunks.slice(i, i + 16);
+  for (let i = 0; i < corpus.length; i += 16) {
+    const batch = corpus.slice(i, i + 16);
     const vectors = hosted ? batch.map(item => {
       const vector = (hostedVectors as Record<string, number[]>)[item.id];
       if (vector?.length !== 384) throw new Error("Índice hospedado desatualizado");
       return vector;
     }) : await embeddings(batch.map(item => item.content));
     for (const [index, item] of batch.entries()) {
-      records.push([item.id, item.model, [...new Set(tokens(item.content))].join(" "), JSON.stringify(vectors[index])]);
+      records.push([item.id, item.model, item.content, [...new Set(tokens(item.content))].join(" "), JSON.stringify(vectors[index])]);
     }
   }
 
-  const insert = "insert into printassist.chunks(id, model, content, embedding) values ($1,$2,$3,$4::extensions.vector) on conflict (id) do update set model=excluded.model, content=excluded.content, embedding=excluded.embedding";
-  if (process.env.DATABASE_URL) {
-    const db = postgres(process.env.DATABASE_URL, {max: 2, prepare: false, ssl: "verify-full"});
-    await db.begin(async trx => {
-      await trx.unsafe("select pg_advisory_xact_lock(388404)");
-
-      for (const row of records) await trx.unsafe(insert, row as string[]);
-    }).catch(async error => { await db.end(); throw error; });
-    return { corpus, query: (params: (string | string[] | number)[]) => db.unsafe<Hit[]>(search, params) };
-  }
+  const insert = "insert into printassist.chunks(id, model, content, search_text, embedding) values ($1,$2,$3,$4,$5::extensions.vector)";
   const db = await PGlite.create({extensions: {vector}});
   await db.exec(schema);
   await db.transaction(async tx => {

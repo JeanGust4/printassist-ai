@@ -12,7 +12,7 @@ O suporte é voltado a usuários e técnicos iniciantes que precisam identificar
 | Busca | PostgreSQL full-text com configuração simple sobre texto normalizado e pgvector com similaridade cosseno. Filtro exato por modelo. Pontuação = 0,65 × similaridade + 0,35 × fração de termos encontrados. |
 | Parâmetros | Top 5 trechos por consulta. Um trecho entra no contexto se contiver ao menos um termo da pergunta ou se a similaridade cosseno for de pelo menos 0,46. A busca considera somente trechos do modelo selecionado. Os embeddings têm 384 dimensões. |
 | Resposta | O Gemini 3.1 Flash-Lite redige a orientação. O Ollama com Qwen2.5 1.5B pode gerar a resposta localmente, se `RAG_GENERATOR=ollama`. Nos dois casos a saída é JSON com texto e números de fonte. O servidor descarta respostas vazias, fora do formato ou com números inválidos, e nesses casos informa ausência de evidência. As URLs vêm do manifesto, não do modelo. |
-| Banco | PGlite local em memória. Adaptador de conexão direta para PostgreSQL no Supabase. Esquema dedicado, RLS, revogação dos acessos públicos e parâmetros vinculados. |
+| Banco | PGlite local em memória. Adaptador de conexão direta para PostgreSQL no Supabase. Esquema dedicado, RLS, revogação dos acessos públicos e parâmetros vinculados. A aplicação lê com papel somente leitura. A carga usa outro papel, pelo script `scripts/load-supabase.mjs`. A coluna `content` guarda o texto original, e `search_text` guarda os termos normalizados usados pela busca. |
 | Custo e dados | A versão publicada usa a cota gratuita do Gemini. Na geração, a pergunta e os trechos recuperados são enviados ao Gemini. A aplicação não grava as perguntas. A versão local usa EmbeddingGemma via Ollama, sem serviço pago. |
 
 ## Fontes

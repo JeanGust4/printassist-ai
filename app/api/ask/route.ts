@@ -1,5 +1,5 @@
 import { GeminiKeyMissing, GeminiUnavailable } from "../../../lib/gemini";
-import { answerQuestion, LocalModelUnavailable } from "../../../lib/rag";
+import { answerQuestion, IndexNotLoaded, LocalModelUnavailable } from "../../../lib/rag";
 import sources from "../../../data/sources.json";
 
 export const runtime = "nodejs";
@@ -38,6 +38,9 @@ export async function POST(request: Request) {
     }
     if (error instanceof GeminiUnavailable) {
       return Response.json({error: "O Gemini está indisponível. Verifique a chave, a conexão e a cota do projeto."}, {status: 503});
+    }
+    if (error instanceof IndexNotLoaded) {
+      return Response.json({error: "A base de consulta do Supabase não está carregada. Execute scripts/load-supabase.mjs com o papel de escrita."}, {status: 503});
     }
     if (error instanceof LocalModelUnavailable) {
       return Response.json({error: "O modelo local está indisponível. Confira se o Ollama está em execução e se os modelos estão instalados."}, {status: 503});

@@ -86,3 +86,15 @@
 - Sem alterações de código nesta revisão. Como as mudanças são só de documentação, `npm run check` e a matriz HTTP não foram rodados.
 - Pendências que dependem de código e de nova execução de testes: a coluna `content` da tabela `chunks` recebe a lista de termos e não o texto (`lib/rag.ts`); o papel do app pode gravar no banco; a gravação ocorre a cada inicialização. Corrigir a coluna exige checar a busca com acentos antes de reexecutar a matriz.
 - Pendências que dependem do usuário: confirmar com o docente o formato individual, confirmar licenças das fontes e ampliar o diário da IA mentora com interações reais.
+
+## 08/12/2026 — Pendências técnicas
+
+- Corrigida a coluna `content`: agora guarda o texto original. A lista de termos normalizados foi para `search_text`, e `search` é gerado a partir dela, então a busca não muda. Testado com PostgreSQL 16 e pgvector: 16 comparações (8 perguntas, com e sem vetor) com resultados e pontuações idênticos antes e depois.
+- Migração `supabase/migrate-search-text.sql` para bases criadas no formato antigo. Testada em base com o formato antigo: buscas idênticas às da base nova.
+- Papel da aplicação reduzido a leitura (`supabase/access.sql`). Testado: leitura permitida; INSERT, UPDATE e DELETE negados.
+- A carga saiu da inicialização da aplicação. Novo script `scripts/load-supabase.mjs`, com papel de escrita separado (`DATABASE_LOAD_URL`). Testado: carga de 18 trechos, idempotente em duas execuções.
+- Quando o Supabase não tem os 18 trechos, a API responde 503 e indica a carga (`IndexNotLoaded`). Testado nos três caminhos: PGlite, Supabase carregado com papel de leitura e Supabase vazio.
+- TLS continua obrigatório (`verify-full`). `DATABASE_SSL=disable` existe só para testes locais.
+- `npm run check` e `npm run build` passaram após as alterações.
+- Não executada: a matriz HTTP completa. Ela exige `GEMINI_API_KEY` no processo do servidor, e a chave não está disponível neste ambiente. Os itens presentes (P01 a P06) dependem do Gemini.
+- Pendências que continuam sendo do usuário: confirmar com o docente o formato individual, confirmar as licenças das fontes e ampliar o diário da IA mentora com interações reais.
