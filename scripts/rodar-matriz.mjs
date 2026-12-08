@@ -26,7 +26,8 @@ function askHidden(question) {
     rl.question(question, answer => {
       rl.close();
       process.stdout.write("\n");
-      resolve(answer.trim());
+      // Remove espaços, quebras de linha, aspas e caracteres invisíveis que costumam vir na colagem.
+      resolve(answer.replace(/[\s"'`​-‍﻿]/g, ""));
     });
     rl.muted = true;
   });
@@ -81,7 +82,12 @@ async function main() {
     console.log("Cole sua chave do Gemini (começa com AIza). Ela não aparece na tela.");
     const key = await askHidden("Chave: ");
     if (!keyPattern.test(key)) {
-      throw new Error("A chave não tem o formato esperado (começa com AIza). Rode o script de novo.");
+      // Diagnóstico sem revelar a chave: só tamanho e início.
+      const starts = key.startsWith("AIza") ? "sim" : "não";
+      throw new Error(
+        `A chave não tem o formato esperado. Caracteres recebidos: ${key.length}. ` +
+        `Começa com "AIza": ${starts}. Uma chave do Gemini tem cerca de 39 caracteres e começa com AIza. ` +
+        "Copie a chave de novo no painel do Google AI Studio e rode o script outra vez.");
     }
     saveKey(key);
     console.log("Chave salva em .env.local (esse arquivo não vai para o Git).");
