@@ -75,3 +75,14 @@
 - O cabeçalho voltou a oferecer somente o acesso à biblioteca e o controle de tema. A abertura usa uma rede original em perspectiva e gradientes OKLCH. O efeito acompanha o ponteiro e respeita a preferência de movimento reduzido.
 - Produção publicada em https://printassist-ai.vercel.app. O perfil da Vercel usa 18 notas próprias, Gemini Embedding 001 e Gemini 3.1 Flash-Lite. O teste de produção registrou 10/10 e 7 regressões aprovadas.
 - Código, relatório, matriz, diário de validação e apresentação reunidos para entrega no repositório privado do GitHub. A credencial, os manuais originais e o corpus local continuam ignorados.
+
+## 08/12/2026 — Revisão documental
+
+- Alinhada a descrição do modo de resposta ao código atual: geração com Gemini 3.1 Flash-Lite e, opcionalmente, Ollama com saída em JSON validada. Não há hashing nem síntese revisada no `lib/rag.ts` atual.
+- Atualizados parâmetros da busca: top 5 e similaridade mínima de 0,46, com entrada por termo lexical ou similaridade.
+- Acrescentada tabela de metadados das fontes (fabricante, idioma, páginas usadas, data do arquivo e licença a confirmar) em `docs/relatorio.md`.
+- Registrado no relatório e na entrega que a versão publicada envia a pergunta e os trechos ao Gemini e não tem limite de uso por cliente.
+- Marcadas como históricas as seções de hashing e síntese em `docs/matriz.md`. Os resultados não foram reexecutados.
+- Sem alterações de código nesta revisão. Como as mudanças são só de documentação, `npm run check` e a matriz HTTP não foram rodados.
+- Pendências que dependem de código e de nova execução de testes: a coluna `content` da tabela `chunks` recebe a lista de termos e não o texto (`lib/rag.ts`); o papel do app pode gravar no banco; a gravação ocorre a cada inicialização. Corrigir a coluna exige checar a busca com acentos antes de reexecutar a matriz.
+- Pendências que dependem do usuário: confirmar com o docente o formato individual, confirmar licenças das fontes e ampliar o diário da IA mentora com interações reais.
