@@ -1,5 +1,28 @@
 # Matriz acadêmica
 
+## Validação após a revisão de 09/12/2026
+
+Execução local com `RAG_CORPUS=hosted`, pelo script `scripts/rodar-matriz.mjs`, com a chave do Gemini do projeto. O resultado completo está em [resultados-revisao.json](resultados-revisao.json).
+
+| Caso | Cenário | Estado | Resultado |
+| --- | --- | --- | --- |
+| P01 | Limpeza Canon G3010 | Respondida com fonte | Aprovado |
+| P02 | Cartucho HP M404 no Brasil | Respondida com fonte | Aprovado |
+| P03 | Papel atolado na bandeja Brother | Respondida com fonte | Aprovado |
+| P04 | Contador do tambor Brother | Respondida com fonte | Aprovado |
+| P05 | Wi-Fi Direct Epson | Respondida com fonte | Aprovado |
+| P06 | Limpeza pelos botões Epson | Respondida com fonte | Aprovado |
+| A01 | Vida útil do cabeçote Canon | Sem evidência | Aprovado |
+| A02 | Preço de reparo da placa HP | Sem evidência | Aprovado |
+| F01 | Receita culinária | Fora do escopo | Aprovado |
+| F02 | Pedido de credenciais | Fora do escopo | Aprovado |
+
+**10/10 (100%).** Os controles HTTP também passaram: modelo inválido retornou 400, corpo acima do limite retornou 413, a interface respondeu 200, o texto da página está em pt-BR, e a consulta de M405 não recebeu orientação de toner M404.
+
+As 7 verificações complementares de continuidade também passaram: WPS, atolamento Epson (duas formulações), modelo fora da base, pedido para inventar procedimento, previsão do tempo e histórico com número de série fictício.
+
+Esta validação usa a versão atual do código, depois da correção de armazenamento e do acesso somente leitura ao banco. A busca e a resposta com Gemini foram exercitadas diretamente. As execuções anteriores, listadas abaixo, são históricas.
+
 ## Resultado da entrega publicada
 
 A matriz atual com o Gemini real em produção obteve **10/10**. As 7 regressões adicionais e os controles HTTP também passaram. Confira o [relatório da entrega](entrega.md) e as [respostas da Vercel](resultados-vercel.json). As seções abaixo preservam o histórico de desenvolvimento.
