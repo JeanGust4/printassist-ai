@@ -73,3 +73,7 @@ A matriz original continuou com seis perguntas presentes, duas ausentes e duas a
 [Antes da alteração](evidencias/continuidade-antes.json) · [Execução padrão](resultados-continuacao-local.json) · [Execução neural](resultados-continuacao-neural.json).
 
 Em cópia isolada, uma página fora do manifesto bloqueou a consulta que exigia o índice. Um gerador indisponível preservou a síntese revisada no WPS e retornou HTTP 503 em busca que dependia de geração. Um gerador simulado selecionou o ID 99 após receber uma anotação sintética entre os dados. A API descartou a resposta e o laboratório exibiu somente a URL oficial resolvida pelo manifesto. [Falhas controladas](evidencias/continuidade-falhas.json) · [Citação inexistente](evidencias/continuidade-citacoes.json).
+
+## Validação em produção (09/12/2026)
+
+A mesma matriz foi executada contra `https://printassist-ai.vercel.app`, com a chave do Gemini configurada no ambiente de produção da Vercel. Resultado: **10/10**, com os controles HTTP aprovados. Arquivo: [resultados-vercel-revisao.json](resultados-vercel-revisao.json). Capturas: [início em desktop](evidencias/producao-inicio-desktop.png), [início em mobile](evidencias/producao-inicio-mobile.png) e [resposta com fonte](evidencias/producao-resposta-wifi-direct.png).

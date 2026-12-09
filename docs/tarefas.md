@@ -113,3 +113,10 @@
 
 - Nenhum dos quatro manuais tem licença aberta. HP, Brother, Epson e Canon reservam os direitos e restringem reprodução e redistribuição. Registrado em `docs/relatorio.md`. Não é parecer jurídico, e a leitura veio de páginas de termos e avisos, não dos PDFs inteiros.
 - Pendência: discutir com o docente a exibição de trechos de procedimentos nas respostas e nos arquivos `docs/resultados-*.json`.
+
+## 09/12/2026 — Publicação e validação em produção
+
+- Chave do Gemini atualizada na Vercel (ambiente Production, tipo Secret) e publicação de produção com o código do branch.
+- Consulta real em produção respondida com citação à página 26 da Epson (Wi-Fi Direct).
+- Matriz executada contra `https://printassist-ai.vercel.app`: 10/10. Resultado em `docs/resultados-vercel-revisao.json`.
+- Capturas em `docs/evidencias/producao-inicio-desktop.png`, `producao-inicio-mobile.png` e `producao-resposta-wifi-direct.png`.
