@@ -13,7 +13,8 @@ const port = 3000;
 const origin = `http://127.0.0.1:${port}`;
 const output = "docs/resultados-revisao.json";
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
-const keyPattern = /^AIza[0-9A-Za-z_-]{20,}$/;
+// Chaves do Google AI Studio: formato antigo (AIza...) e formato novo (AQ....).
+const keyPattern = /^(AIza|AQ\.)[0-9A-Za-z_.-]{20,}$/;
 
 function askHidden(question) {
   return new Promise(resolve => {
@@ -83,10 +84,8 @@ async function main() {
     const key = await askHidden("Chave: ");
     if (!keyPattern.test(key)) {
       // Diagnóstico sem revelar a chave: só tamanho e início.
-      const starts = key.startsWith("AIza") ? "sim" : "não";
       throw new Error(
         `A chave não tem o formato esperado. Caracteres recebidos: ${key.length}. ` +
-        `Começa com "AIza": ${starts}. Uma chave do Gemini tem cerca de 39 caracteres e começa com AIza. ` +
         "Copie a chave de novo no painel do Google AI Studio e rode o script outra vez.");
     }
     saveKey(key);
