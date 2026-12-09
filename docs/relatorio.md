@@ -1,5 +1,7 @@
 # Arquitetura e decisões históricas
 
+**Autor:** Jean Gustavo Sousa Costa da Silva · **Instituição:** UniAteneu
+
 O [relatório de entrega](entrega.md) descreve o perfil atual publicado na Vercel, a arquitetura de produção e a matriz executada. Os registros abaixo documentam as decisões locais anteriores.
 
 O suporte é voltado a usuários e técnicos iniciantes que precisam identificar um procedimento por modelo da impressora e verificar a instrução antes de executá-la. A resposta cita diretamente a posição no manual, especialmente para operações com botões, consumíveis e papel. A decisão apoiada é se o usuário deve executar um procedimento, e a página citada permite conferir a instrução antes de agir.

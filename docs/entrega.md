@@ -1,5 +1,7 @@
 # Relatório de entrega acadêmica
 
+**Autor:** Jean Gustavo Sousa Costa da Silva · **Instituição:** UniAteneu
+
 **PrintAssist AI · Engenharia de Inteligência Artificial**
 **Data de validação:** 6 de dezembro de 2026 (validação inicial); 9 de dezembro de 2026 (revalidação após as correções, em localhost e em produção)
 

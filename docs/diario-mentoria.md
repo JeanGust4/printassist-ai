@@ -1,5 +1,7 @@
 # Diário de validação com IA mentora
 
+**Autor:** Jean Gustavo Sousa Costa da Silva · **Instituição:** UniAteneu
+
 Sessão de desenvolvimento em 06/12/2026. As perguntas abaixo organizaram a revisão do projeto nesta sessão. As recomendações e evidências são registradas como síntese da revisão, sem atribuir uma validação independente ou institucional.
 
 | Pergunta à mentoria | Avaliação da IA | Decisão | Alteração realizada | Evidência |

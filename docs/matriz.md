@@ -1,5 +1,7 @@
 # Matriz acadêmica
 
+**Autor:** Jean Gustavo Sousa Costa da Silva · **Instituição:** UniAteneu
+
 ## Validação após a revisão de 09/12/2026
 
 Execução local com `RAG_CORPUS=hosted`, pelo script `scripts/rodar-matriz.mjs`, com a chave do Gemini do projeto. O resultado completo está em [resultados-revisao.json](resultados-revisao.json).
