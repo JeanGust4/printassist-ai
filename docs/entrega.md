@@ -1,7 +1,7 @@
 # Relatório de entrega acadêmica
 
 **PrintAssist AI · Engenharia de Inteligência Artificial**
-**Data de validação:** 6 de dezembro de 2026
+**Data de validação:** 6 de dezembro de 2026 (validação inicial); 9 de dezembro de 2026 (revalidação após as correções, em localhost e em produção)
 
 - [Aplicação publicada](https://printassist-ai.vercel.app)
 - [Apresentação de 6min30s](https://printassist-ai.vercel.app/apresentacao.html)
@@ -51,6 +51,6 @@ Selecione a Epson L3250/L3251 e pergunte sobre a ativação de Wi-Fi Direct. Abr
 
 ## Proteção e limites
 
-A API valida o modelo, a origem da requisição de navegador, o tamanho da entrada e as citações. A chave do Gemini fica armazenada como segredo de produção. A interface orienta que dados pessoais e sigilosos sejam excluídos. A versão publicada está sujeita à cota gratuita do provedor e responde segundo a cobertura de suas notas. O banco Supabase hospedado permanece uma opção de evolução. A validação da entrega foi feita com PGlite e pgvector.
+A API valida o modelo, a origem da requisição de navegador, o tamanho da entrada e as citações. A chave do Gemini fica armazenada como segredo de produção. A interface orienta que dados pessoais e sigilosos sejam excluídos. Na versão publicada, a pergunta e os trechos recuperados são enviados ao Gemini para gerar a resposta. Não há limite de uso por cliente além da cota gratuita do provedor. A resposta se limita à cobertura das notas. O banco Supabase hospedado permanece uma opção de evolução. A validação da entrega foi feita com PGlite e pgvector.
 
-O [diário da IA mentora](diario-mentoria.md) documenta o uso de IA na revisão e os limites observados. A nota acadêmica e a autorização docente para o formato individual pertencem à avaliação da disciplina.
+O [diário da IA mentora](diario-mentoria.md) documenta o uso de IA na revisão e os limites observados. O projeto foi desenvolvido individualmente. Em 09/12/2026, o autor informou que o docente liberou o formato individual e a exibição de trechos curtos dos manuais nas respostas. Essa liberação foi informada pelo autor, não consta de documento formal anexado ao repositório. A nota acadêmica pertence à avaliação da disciplina.

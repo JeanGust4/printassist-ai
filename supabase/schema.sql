@@ -8,8 +8,9 @@ create table if not exists printassist.chunks (
   id text primary key,
   model text not null,
   content text not null,
+  search_text text not null,
   embedding vector(384) not null,
-  search tsvector generated always as (to_tsvector('simple', content)) stored
+  search tsvector generated always as (to_tsvector('simple', search_text)) stored
 );
 alter table printassist.chunks enable row level security;
 revoke all on printassist.chunks from public;

@@ -75,3 +75,52 @@
 - O cabeçalho voltou a oferecer somente o acesso à biblioteca e o controle de tema. A abertura usa uma rede original em perspectiva e gradientes OKLCH. O efeito acompanha o ponteiro e respeita a preferência de movimento reduzido.
 - Produção publicada em https://printassist-ai.vercel.app. O perfil da Vercel usa 18 notas próprias, Gemini Embedding 001 e Gemini 3.1 Flash-Lite. O teste de produção registrou 10/10 e 7 regressões aprovadas.
 - Código, relatório, matriz, diário de validação e apresentação reunidos para entrega no repositório privado do GitHub. A credencial, os manuais originais e o corpus local continuam ignorados.
+
+## 08/12/2026 — Revisão documental
+
+- Alinhada a descrição do modo de resposta ao código atual: geração com Gemini 3.1 Flash-Lite e, opcionalmente, Ollama com saída em JSON validada. Não há hashing nem síntese revisada no `lib/rag.ts` atual.
+- Atualizados parâmetros da busca: top 5 e similaridade mínima de 0,46, com entrada por termo lexical ou similaridade.
+- Acrescentada tabela de metadados das fontes (fabricante, idioma, páginas usadas, data do arquivo e licença a confirmar) em `docs/relatorio.md`.
+- Registrado no relatório e na entrega que a versão publicada envia a pergunta e os trechos ao Gemini e não tem limite de uso por cliente.
+- Marcadas como históricas as seções de hashing e síntese em `docs/matriz.md`. Os resultados não foram reexecutados.
+- Sem alterações de código nesta revisão. Como as mudanças são só de documentação, `npm run check` e a matriz HTTP não foram rodados.
+- Pendências que dependem de código e de nova execução de testes: a coluna `content` da tabela `chunks` recebe a lista de termos e não o texto (`lib/rag.ts`); o papel do app pode gravar no banco; a gravação ocorre a cada inicialização. Corrigir a coluna exige checar a busca com acentos antes de reexecutar a matriz.
+- Pendências que dependem do usuário: confirmar com o docente o formato individual, confirmar licenças das fontes e ampliar o diário da IA mentora com interações reais.
+
+## 08/12/2026 — Pendências técnicas
+
+- Corrigida a coluna `content`: agora guarda o texto original. A lista de termos normalizados foi para `search_text`, e `search` é gerado a partir dela, então a busca não muda. Testado com PostgreSQL 16 e pgvector: 16 comparações (8 perguntas, com e sem vetor) com resultados e pontuações idênticos antes e depois.
+- Migração `supabase/migrate-search-text.sql` para bases criadas no formato antigo. Testada em base com o formato antigo: buscas idênticas às da base nova.
+- Papel da aplicação reduzido a leitura (`supabase/access.sql`). Testado: leitura permitida; INSERT, UPDATE e DELETE negados.
+- A carga saiu da inicialização da aplicação. Novo script `scripts/load-supabase.mjs`, com papel de escrita separado (`DATABASE_LOAD_URL`). Testado: carga de 18 trechos, idempotente em duas execuções.
+- Quando o Supabase não tem os 18 trechos, a API responde 503 e indica a carga (`IndexNotLoaded`). Testado nos três caminhos: PGlite, Supabase carregado com papel de leitura e Supabase vazio.
+- TLS continua obrigatório (`verify-full`). `DATABASE_SSL=disable` existe só para testes locais.
+- `npm run check` e `npm run build` passaram após as alterações.
+- Não executada: a matriz HTTP completa. Ela exige `GEMINI_API_KEY` no processo do servidor, e a chave não está disponível neste ambiente. Os itens presentes (P01 a P06) dependem do Gemini.
+- Pendências que continuam sendo do usuário: confirmar com o docente o formato individual, confirmar as licenças das fontes e ampliar o diário da IA mentora com interações reais.
+
+## 09/12/2026 — Validação da matriz
+
+- Matriz executada localmente com a chave do projeto, versão atual do código: 10/10, controles HTTP aprovados e 7 verificações complementares aprovadas. Resultado em `docs/resultados-revisao.json`, registrado em `docs/matriz.md`.
+- Script `scripts/rodar-matriz.mjs` aceita chaves nos formatos `AIza...` e `AQ....`.
+- Pendências que continuam com o usuário: confirmar o formato individual com o docente, confirmar as licenças das fontes e completar o diário da IA mentora com as interações reais.
+
+## 09/12/2026 — Formato do projeto
+
+- O autor informou que o projeto é individual. Atualizados `docs/entrega.md` e `docs/relatorio.md`. Esta informação veio do autor, não de confirmação formal do docente.
+
+## 09/12/2026 — Levantamento de licenças das fontes
+
+- Nenhum dos quatro manuais tem licença aberta. HP, Brother, Epson e Canon reservam os direitos e restringem reprodução e redistribuição. Registrado em `docs/relatorio.md`. Não é parecer jurídico, e a leitura veio de páginas de termos e avisos, não dos PDFs inteiros.
+- Pendência: discutir com o docente a exibição de trechos de procedimentos nas respostas e nos arquivos `docs/resultados-*.json`.
+
+## 09/12/2026 — Publicação e validação em produção
+
+- Chave do Gemini atualizada na Vercel (ambiente Production, tipo Secret) e publicação de produção com o código do branch.
+- Consulta real em produção respondida com citação à página 26 da Epson (Wi-Fi Direct).
+- Matriz executada contra `https://printassist-ai.vercel.app`: 10/10. Resultado em `docs/resultados-vercel-revisao.json`.
+- Capturas em `docs/evidencias/producao-inicio-desktop.png`, `producao-inicio-mobile.png` e `producao-resposta-wifi-direct.png`.
+
+## 09/12/2026 — Liberação docente
+
+- O autor informou que o docente liberou o formato individual e a exibição de trechos curtos dos manuais nas respostas. Registrado em `docs/entrega.md` e `docs/relatorio.md`, como informação do autor, sem documento formal anexado.
