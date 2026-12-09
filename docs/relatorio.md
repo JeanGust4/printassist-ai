@@ -37,7 +37,7 @@ O corpus contém **46 páginas úteis em PDF e uma seção HTML**, em **75 trech
 
 A versão do documento não consta nos arquivos consultados. O campo de autoria dos manuais é o próprio fabricante. As notas da versão publicada foram escritas pelo projeto.
 
-**Levantamento de licenças (09/12/2026).** Nenhum dos quatro manuais tem licença aberta. As condições publicadas pelos fabricantes reservam os direitos e restringem a reprodução e a redistribuição. Esta leitura veio de buscas em páginas de termos e avisos de direitos, não da leitura integral de cada PDF, e não é parecer jurídico. O risco prático para o projeto está na publicação: o repositório não versiona os manuais nem o texto extraído, e a versão publicada responde com as notas originais do projeto. Trechos curtos de procedimentos aparecem nas respostas e nos arquivos `docs/resultados-*.json`, o que deve ser discutido com o docente antes da entrega.
+**Levantamento de licenças (09/12/2026).** Nenhum dos quatro manuais tem licença aberta. As condições publicadas pelos fabricantes reservam os direitos e restringem a reprodução e a redistribuição. Esta leitura veio de buscas em páginas de termos e avisos de direitos, não da leitura integral de cada PDF, e não é parecer jurídico. O risco prático para o projeto está na publicação: o repositório não versiona os manuais nem o texto extraído, e a versão publicada responde com as notas originais do projeto. Trechos curtos de procedimentos aparecem nas respostas e nos arquivos `docs/resultados-*.json`. O autor informou, em 09/12/2026, que o docente liberou a exibição desses trechos e os demais pontos submetidos a ele. Essa liberação foi informada pelo autor, não consta de documento formal anexado ao repositório.
 
 ## Limites
 

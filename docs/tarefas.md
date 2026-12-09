@@ -120,3 +120,7 @@
 - Consulta real em produção respondida com citação à página 26 da Epson (Wi-Fi Direct).
 - Matriz executada contra `https://printassist-ai.vercel.app`: 10/10. Resultado em `docs/resultados-vercel-revisao.json`.
 - Capturas em `docs/evidencias/producao-inicio-desktop.png`, `producao-inicio-mobile.png` e `producao-resposta-wifi-direct.png`.
+
+## 09/12/2026 — Liberação docente
+
+- O autor informou que o docente liberou o formato individual e a exibição de trechos curtos dos manuais nas respostas. Registrado em `docs/entrega.md` e `docs/relatorio.md`, como informação do autor, sem documento formal anexado.
