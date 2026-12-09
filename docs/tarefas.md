@@ -108,3 +108,8 @@
 ## 09/12/2026 — Formato do projeto
 
 - O autor informou que o projeto é individual. Atualizados `docs/entrega.md` e `docs/relatorio.md`. Esta informação veio do autor, não de confirmação formal do docente.
+
+## 09/12/2026 — Levantamento de licenças das fontes
+
+- Nenhum dos quatro manuais tem licença aberta. HP, Brother, Epson e Canon reservam os direitos e restringem reprodução e redistribuição. Registrado em `docs/relatorio.md`. Não é parecer jurídico, e a leitura veio de páginas de termos e avisos, não dos PDFs inteiros.
+- Pendência: discutir com o docente a exibição de trechos de procedimentos nas respostas e nos arquivos `docs/resultados-*.json`.

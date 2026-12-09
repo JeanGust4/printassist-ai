@@ -30,12 +30,14 @@ O corpus contém **46 páginas úteis em PDF e uma seção HTML**, em **75 trech
 
 | Fonte | Fabricante | Idioma | Páginas usadas | Data do arquivo (metadado do PDF) | Licença |
 | --- | --- | --- | --- | --- | --- |
-| HP M304–M305, M404–M405: Guia do usuário | HP | Português | 12 | 2019-05-16 | A confirmar |
-| Brother HL-L2350DW: Online User's Guide | Brother | Inglês | 13 | 2021-02-01 | A confirmar |
-| Epson L3250/L3251: Manual do usuário | Epson | Português | 21 | 2021-12-20 | A confirmar |
-| Canon G3010: limpeza da cabeça de impressão (seção HTML) | Canon | Português | Seção HTML, sem página | Não se aplica; consultada em 06/12/2026 | A confirmar |
+| HP M304–M305, M404–M405: Guia do usuário | HP | Português | 12 | 2019-05-16 | Sem licença aberta. Direitos reservados; reprodução, adaptação ou tradução exigem autorização prévia por escrito, salvo exceções legais |
+| Brother HL-L2350DW: Online User's Guide | Brother | Inglês | 13 | 2021-02-01 | Sem licença aberta. Reprodução ou distribuição exigem autorização prévia por escrito da Brother |
+| Epson L3250/L3251: Manual do usuário | Epson | Português | 21 | 2021-12-20 | Sem licença aberta. Aviso de direitos reservados; reprodução sem autorização prévia por escrito da Seiko Epson é vedada |
+| Canon G3010: limpeza da cabeça de impressão (seção HTML) | Canon | Português | Seção HTML, sem página | Não se aplica; consultada em 06/12/2026 | Sem licença aberta. O Manual Online proíbe copiar textos, fotos ou imagens, no todo ou em parte |
 
 A versão do documento não consta nos arquivos consultados. O campo de autoria dos manuais é o próprio fabricante. As notas da versão publicada foram escritas pelo projeto.
+
+**Levantamento de licenças (09/12/2026).** Nenhum dos quatro manuais tem licença aberta. As condições publicadas pelos fabricantes reservam os direitos e restringem a reprodução e a redistribuição. Esta leitura veio de buscas em páginas de termos e avisos de direitos, não da leitura integral de cada PDF, e não é parecer jurídico. O risco prático para o projeto está na publicação: o repositório não versiona os manuais nem o texto extraído, e a versão publicada responde com as notas originais do projeto. Trechos curtos de procedimentos aparecem nas respostas e nos arquivos `docs/resultados-*.json`, o que deve ser discutido com o docente antes da entrega.
 
 ## Limites
 
