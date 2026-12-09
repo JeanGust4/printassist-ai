@@ -53,4 +53,4 @@ Selecione a Epson L3250/L3251 e pergunte sobre a ativação de Wi-Fi Direct. Abr
 
 A API valida o modelo, a origem da requisição de navegador, o tamanho da entrada e as citações. A chave do Gemini fica armazenada como segredo de produção. A interface orienta que dados pessoais e sigilosos sejam excluídos. Na versão publicada, a pergunta e os trechos recuperados são enviados ao Gemini para gerar a resposta. Não há limite de uso por cliente além da cota gratuita do provedor. A resposta se limita à cobertura das notas. O banco Supabase hospedado permanece uma opção de evolução. A validação da entrega foi feita com PGlite e pgvector.
 
-O [diário da IA mentora](diario-mentoria.md) documenta o uso de IA na revisão e os limites observados. A nota acadêmica e a autorização docente para o formato individual pertencem à avaliação da disciplina.
+O [diário da IA mentora](diario-mentoria.md) documenta o uso de IA na revisão e os limites observados. O projeto foi desenvolvido individualmente, formato informado pelo autor em 09/12/2026. A nota acadêmica pertence à avaliação da disciplina.

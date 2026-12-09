@@ -39,7 +39,7 @@ A versão do documento não consta nos arquivos consultados. O campo de autoria 
 
 ## Limites
 
-A versão publicada não tem limite de uso por cliente. Na prática, o limite é a cota do provedor. A cobertura revisada é menor que o corpus extraído. Embeddings semânticos reduzem a dependência de palavras exatas, mas ainda podem errar em perguntas ambíguas ou muito diferentes do texto do manual. A verificação de IDs de citações garante que as referências existem no contexto, mas a fidelidade de uma frase livre ainda depende de conferência humana. A matriz é pequena e mede estes casos específicos. A seção HTML da Canon não é uma página PDF. A confirmação administrativa do formato individual depende da atividade acadêmica.
+A versão publicada não tem limite de uso por cliente. Na prática, o limite é a cota do provedor. A cobertura revisada é menor que o corpus extraído. Embeddings semânticos reduzem a dependência de palavras exatas, mas ainda podem errar em perguntas ambíguas ou muito diferentes do texto do manual. A verificação de IDs de citações garante que as referências existem no contexto, mas a fidelidade de uma frase livre ainda depende de conferência humana. A matriz é pequena e mede estes casos específicos. A seção HTML da Canon não é uma página PDF. O projeto é individual, formato informado pelo autor em 09/12/2026. A nota pertence à avaliação da disciplina.
 
 Os metadados dos PDFs indicam criação de arquivo, não data de publicação. A base Supabase deve ser dedicada a um perfil de embeddings por vez.
 

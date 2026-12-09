@@ -104,3 +104,7 @@
 - Matriz executada localmente com a chave do projeto, versão atual do código: 10/10, controles HTTP aprovados e 7 verificações complementares aprovadas. Resultado em `docs/resultados-revisao.json`, registrado em `docs/matriz.md`.
 - Script `scripts/rodar-matriz.mjs` aceita chaves nos formatos `AIza...` e `AQ....`.
 - Pendências que continuam com o usuário: confirmar o formato individual com o docente, confirmar as licenças das fontes e completar o diário da IA mentora com as interações reais.
+
+## 09/12/2026 — Formato do projeto
+
+- O autor informou que o projeto é individual. Atualizados `docs/entrega.md` e `docs/relatorio.md`. Esta informação veio do autor, não de confirmação formal do docente.
