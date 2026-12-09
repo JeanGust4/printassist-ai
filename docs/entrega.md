@@ -1,7 +1,7 @@
 # Relatório de entrega acadêmica
 
 **PrintAssist AI · Engenharia de Inteligência Artificial**
-**Data de validação:** 6 de dezembro de 2026
+**Data de validação:** 6 de dezembro de 2026 (validação inicial); 9 de dezembro de 2026 (revalidação após as correções, em localhost e em produção)
 
 - [Aplicação publicada](https://printassist-ai.vercel.app)
 - [Apresentação de 6min30s](https://printassist-ai.vercel.app/apresentacao.html)
